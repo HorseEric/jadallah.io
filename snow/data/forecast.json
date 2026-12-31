@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T23:02Z",
+ "generated_utc": "2026-12-31T23:08Z",
  "init_utc": "2026-12-31T00:00Z",
  "version": "live-3 (first-chair windows; liquid_v1 + liquid_win_v1, snow chain 2026-12-31)",
  "sources": [
@@ -29,7 +29,7 @@
   },
   {
    "name": "Snow stake camera",
-   "init_utc": "2026-12-31T19:43Z",
+   "init_utc": "2026-12-31T19:42Z",
    "ok": true,
    "note": ""
   },
@@ -49,7 +49,7 @@
    "name": "Open-Meteo",
    "init_utc": null,
    "ok": true,
-   "note": "8 models pulled 23:03Z, newest run of each"
+   "note": "8 models pulled 23:09Z, newest run of each"
   },
   {
    "name": "NWS forecast",
@@ -1584,13 +1584,13 @@
   "periods": [
    {
     "name": "This Afternoon",
-    "start": "2026-12-31T15:00:00-07:00",
+    "start": "2026-12-31T12:00:00-07:00",
     "end": "2026-12-31T18:00:00-07:00",
     "is_daytime": true,
     "temp_f": 23,
     "wind": "SE 5 mph",
     "short": "Light Snow",
-    "detail": "Snow. Cloudy, with a high near 23. Southeast wind around 5 mph. Chance of precipitation is 90%. New snow accumulation of 1 to 3 inches possible."
+    "detail": "Snow. Mostly cloudy, with a high near 23. Southeast wind around 5 mph. Chance of precipitation is 90%. New snow accumulation of 1 to 3 inches possible."
    },
    {
     "name": "Tonight",
@@ -1664,7 +1664,7 @@
    }
   ],
   "errors": [],
-  "fetched_utc": "2026-12-31T23:02Z",
+  "fetched_utc": "2026-12-31T23:08Z",
   "link": "https://forecast.weather.gov/MapClick.php?lat=43.6625&lon=-114.3886"
  },
  "points": [

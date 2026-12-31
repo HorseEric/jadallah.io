@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31T23:02Z",
+ "generated_utc": "2026-12-31T23:08Z",
  "snotel": [
   {
    "pid": "895",
@@ -173,11 +173,11 @@
  "stake": {
   "name": "Sun Valley snow stake",
   "elev_ft": 8900,
-  "time_utc": "2026-12-31T19:43Z",
+  "time_utc": "2026-12-31T19:42Z",
   "latest_read_in": 5.0,
   "snow_24h_in": 6.3,
   "snapshot_url": "img/stake.jpg",
-  "snapshot_time_utc": "2026-12-31T23:03Z",
+  "snapshot_time_utc": "2026-12-31T23:08Z",
   "source_url": "https://www.sunvalley.com/the-mountain/web-cams",
   "note": "Read from the camera picture by software, good to about half an inch. The board is cleared by hand at about 4 pm; the 24 h figure adds what fell before and after the clearing. The board was cleared once in the last 24 h.",
   "last_snow_day": {
@@ -191,12 +191,12 @@
   "since_4pm": {
    "snow_in": 5.0,
    "since_utc": "2026-12-30T23:00Z",
-   "as_of_utc": "2026-12-31T19:43Z",
+   "as_of_utc": "2026-12-31T19:42Z",
    "label": "since Wed 4 pm MST",
    "hours": 20.7,
    "clearings": 1,
    "usable": true,
-   "reading_age_h": 3.3,
+   "reading_age_h": 3.4,
    "current": false,
    "current_note": "current = the reading is at most 6 h old and belongs to the night / ski day that is running now. When false, this is an old measurement: do not show it as today's.",
    "note": "New snow on the board since the patrol's 4 pm clearing (sum of the gains between clearings the camera saw). Settling and wind can make it read lower than what fell."
