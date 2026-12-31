@@ -1,0 +1,201 @@
+{
+ "generated_utc": "2026-12-31T19:52Z",
+ "snotel": [
+  {
+   "pid": "895",
+   "name": "Chocolate Gulch",
+   "elev_ft": 6310,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.6,
+   "water_72h_in": 1.4,
+   "depth_change_24h_in": 4,
+   "depth_change_72h_in": 10,
+   "depth_in": 30,
+   "temp_f": 22
+  },
+  {
+   "pid": "537",
+   "name": "Hyndman",
+   "elev_ft": 7590,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.9,
+   "water_72h_in": 1.5,
+   "depth_change_24h_in": 5,
+   "depth_change_72h_in": 10,
+   "depth_in": 30,
+   "temp_f": 23
+  },
+  {
+   "pid": "450",
+   "name": "Dollarhide Summit",
+   "elev_ft": 8390,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.8,
+   "water_72h_in": 1.9,
+   "depth_change_24h_in": 3,
+   "depth_change_72h_in": 8,
+   "depth_in": 53,
+   "temp_f": 17
+  },
+  {
+   "pid": "601",
+   "name": "Lost-Wood Divide",
+   "elev_ft": 7870,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.6,
+   "water_72h_in": 1.3,
+   "depth_change_24h_in": 4,
+   "depth_change_72h_in": 8,
+   "depth_in": 44,
+   "temp_f": 19
+  },
+  {
+   "pid": "792",
+   "name": "Stickney Mill",
+   "elev_ft": 7440,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.8,
+   "water_72h_in": 1.0,
+   "depth_change_24h_in": 6,
+   "depth_change_72h_in": 10,
+   "depth_in": 25,
+   "temp_f": 19
+  },
+  {
+   "pid": "489",
+   "name": "Galena",
+   "elev_ft": 7470,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.5,
+   "water_72h_in": 1.1,
+   "depth_change_24h_in": 4,
+   "depth_change_72h_in": 9,
+   "depth_in": 37,
+   "temp_f": 18
+  },
+  {
+   "pid": "490",
+   "name": "Galena Summit",
+   "elev_ft": 8790,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.7,
+   "water_72h_in": 1.6,
+   "depth_change_24h_in": 4,
+   "depth_change_72h_in": 8,
+   "depth_in": 49,
+   "temp_f": 15
+  },
+  {
+   "pid": "1306",
+   "name": "Couch Summit",
+   "elev_ft": 6780,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.5,
+   "water_72h_in": 1.6,
+   "depth_change_24h_in": 1,
+   "depth_change_72h_in": 7,
+   "depth_in": 26,
+   "temp_f": 25
+  },
+  {
+   "pid": "805",
+   "name": "Swede Peak",
+   "elev_ft": 7640,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 1.2,
+   "water_72h_in": 2.3,
+   "depth_change_24h_in": 5,
+   "depth_change_72h_in": 12,
+   "depth_in": 33,
+   "temp_f": 22
+  },
+  {
+   "pid": "769",
+   "name": "Soldier R.S.",
+   "elev_ft": 5780,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.4,
+   "water_72h_in": 1.3,
+   "depth_change_24h_in": 0,
+   "depth_change_72h_in": 4,
+   "depth_in": 12,
+   "temp_f": 28
+  },
+  {
+   "pid": "492",
+   "name": "Garfield R.S.",
+   "elev_ft": 6580,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 1.0,
+   "water_72h_in": 1.9,
+   "depth_change_24h_in": 5,
+   "depth_change_72h_in": 13,
+   "depth_in": 21,
+   "temp_f": 25
+  },
+  {
+   "pid": "845",
+   "name": "Vienna Mine",
+   "elev_ft": 8930,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.8,
+   "water_72h_in": 1.7,
+   "depth_change_24h_in": 3,
+   "depth_change_72h_in": 5,
+   "depth_in": 57,
+   "temp_f": 16
+  },
+  {
+   "pid": "926",
+   "name": "Smiley Mountain",
+   "elev_ft": 9540,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 1.1,
+   "water_72h_in": 1.6,
+   "depth_change_24h_in": 7,
+   "depth_change_72h_in": 11,
+   "depth_in": 45,
+   "temp_f": 15
+  },
+  {
+   "pid": "1305",
+   "name": "Fish Ck",
+   "elev_ft": 6380,
+   "time_utc": "2026-12-31T19:00Z",
+   "water_24h_in": 0.5,
+   "water_72h_in": 1.2,
+   "depth_change_24h_in": 2,
+   "depth_change_72h_in": 7,
+   "depth_in": 12,
+   "temp_f": 27
+  }
+ ],
+ "stake": {
+  "name": "Sun Valley snow stake",
+  "elev_ft": 8900,
+  "time_utc": "2026-12-31T17:09Z",
+  "latest_read_in": 5.0,
+  "snow_24h_in": 7.8,
+  "snapshot_url": "img/stake.jpg",
+  "snapshot_time_utc": "2026-12-31T19:52Z",
+  "source_url": "https://www.sunvalley.com/the-mountain/web-cams",
+  "note": "Read from the camera picture by software, good to about half an inch. The board is cleared by hand at about 4 pm; the 24 h figure adds what fell before and after the clearing. The board was cleared once in the last 24 h.",
+  "last_snow_day": {
+   "valid_date": "2026-12-31",
+   "snow_in": 12.3,
+   "window": "24 h ending 5 am MST on that date"
+  },
+  "readable_hours_24h": 25,
+  "clearings_24h": 1,
+  "clearings_note": "Number of times the software saw the board swept clean in the 24 h before the latest reading."
+ },
+ "attribution": "SNOTEL: USDA NRCS National Water and Climate Center (provisional data). Snow stake: Sun Valley Resort webcam.",
+ "silent": [
+  {
+   "pid": "320",
+   "name": "Bear Canyon",
+   "last_utc": null,
+   "note": "no reading in the last 100 h"
+  }
+ ]
+}
