@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A personal snow forecast for Bald Mountain, Sun Valley, Idaho: new snow by elevation one to seven days out, with honest ranges, graded against snow gauges.">
+<link rel="icon" href="https://jadallah.io/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://jadallah.io/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="https://jadallah.io/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eric Jadallah">
+<meta property="og:title" content="Bald Mountain snow forecast">
+<meta property="og:description" content="New snow by elevation one to seven days out, with honest ranges, graded against snow gauges.">
+<meta property="og:url" content="https://jadallah.io/snow/details.html">
+<meta property="og:image" content="https://jadallah.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eric Jadallah, mechanical design &amp; validation engineer, with a line drawing of the deadbolt and latch validation rig.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Bald Mountain snow forecast: details, Eric Jadallah</title>
+<!-- Brand kit: tokens, type and jd- components. Page rules live in assets/style.css and use the kit's tokens. -->
+<link rel="stylesheet" href="https://jadallah.io/brand/jadallah.css">
+<link rel="stylesheet" href="assets/details.css">
+</head>
+<body>
+<a class="skip" href="#snow">Skip to the details</a>
+<div id="ribbon" class="ribbon" role="status" hidden>Sample data. Not a real forecast.</div>
+
+<main id="main" class="jd-root jd-page snow-page">
+
+  <nav class="jd-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://jadallah.io/">Eric Jadallah</a> / Projects / <a href="index.html">Snow forecast</a> / Details
+  </nav>
+
+  <header class="jd-header jd-project">
+    <h1><span id="page-title">Bald Mountain snow forecast</span>: details</h1>
+    <p class="jd-meta" id="location">Sun Valley, Idaho</p>
+    <p class="jd-meta" id="issued">Loading the forecast&hellip;</p>
+    <p class="back"><a href="index.html">Back to the forecast</a> <span>First-chair snow, day by day, is on the main page. This page holds the rest.</span></p>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <nav class="toc jd-caption" aria-label="On this page">
+    <a href="#snow">24 h snow</a>
+    <a href="#score">Scoreboard</a>
+    <a href="#backcountry">Backcountry</a>
+    <a href="#analogs">Storms like this</a>
+    <a href="#models">Models</a>
+    <a href="#now">Now</a>
+    <a href="#limits">Limits</a>
+    <a href="#credit">Credits</a>
+  </nav>
+
+  <section id="snow" class="jd-section" aria-labelledby="snow-h">
+    <div class="sec-head">
+      <h2 id="snow-h">1. Snow by elevation, 24 h totals</h2>
+      <p class="lede" id="snow-def">These are the older 24 h totals, one per day, ending early in the morning. The main page shows the first-chair numbers instead.</p>
+      <div class="key" aria-hidden="true">
+        <svg width="150" height="32" focusable="false"><rect class="rb-band" x="6" y="5" width="138" height="10"/><rect class="rb-box" x="42" y="5" width="62" height="10"/><circle class="rb-dot" cx="70" cy="10" r="5"/><text x="6" y="29">10th</text><text x="70" y="29" text-anchor="middle">median</text><text x="144" y="29" text-anchor="end">90th</text></svg>
+      </div>
+      <p class="fine">Pale bar: 10th to 90th percentile (8 days in 10 should land inside). Darker bar: the middle half. Dot: the median.</p>
+      <p class="fine">Each day stands alone. Do not add days up into a storm total.</p>
+      <p class="fine">There is no gauge on Baldy. These numbers are checked against one snow stake at 8,900 ft.</p>
+    </div>
+    <div id="snow-body" class="body"><p class="na">Loading&hellip;</p></div>
+  </section>
+
+  <section id="score" class="jd-section" aria-labelledby="score-h">
+    <div class="sec-head">
+      <h2 id="score-h">2. Scoreboard</h2>
+      <p class="lede">How this forecast did against the alternatives, on winters it never saw. These scores are for 24 h water totals at SNOTEL gauges, not first-chair snow on Baldy.</p>
+    </div>
+    <div id="score-body" class="body"><p class="na">Loading&hellip;</p></div>
+  </section>
+
+  <section id="backcountry" class="jd-section" aria-labelledby="bc-h">
+    <div class="sec-head">
+      <h2 id="bc-h">3. Backcountry</h2>
+      <p class="lede">New snow and wind by avalanche-center zone, 24 h totals. Weather only.</p>
+    </div>
+    <div id="bc-body" class="body"><p class="na">Loading&hellip;</p></div>
+  </section>
+
+  <section id="analogs" class="jd-section" aria-labelledby="an-h">
+    <div class="sec-head">
+      <h2 id="an-h">4. Storms like this</h2>
+      <p class="lede">Past days with the most similar weather pattern, and what they actually produced.</p>
+      <p class="fine">Context only. Not in the forecast: in testing it added no skill.</p>
+    </div>
+    <div id="an-body" class="body"><p class="na">Loading&hellip;</p></div>
+  </section>
+
+  <section id="models" class="jd-section" aria-labelledby="mo-h">
+    <div class="sec-head">
+      <h2 id="mo-h">5. Model spread</h2>
+      <p class="lede">Water (melted snow and rain) from each model, day by day. When the strips disagree, trust the forecast less.</p>
+    </div>
+    <div id="mo-body" class="body"><p class="na">Loading&hellip;</p></div>
+  </section>
+
+  <section id="now" class="jd-section" aria-labelledby="now-h">
+    <div class="sec-head">
+      <h2 id="now-h">6. Now</h2>
+      <p class="lede">Latest measurements on the ground.</p>
+    </div>
+    <div id="now-body" class="body"><p class="na">Loading&hellip;</p></div>
+  </section>
+
+  <section id="scoreboard" class="jd-section" aria-labelledby="sc-h">
+    <div class="sec-head">
+      <h2 id="sc-h">7. Scoreboard in detail</h2>
+      <p class="lede">Each check with its numbers, the charts, how recent days turned out, and the first-chair nights checked on the snow stake.</p>
+    </div>
+    <div id="sc-body" class="body"><p class="na">Loading&hellip;</p></div>
+  </section>
+
+  <section id="limits" class="jd-section" aria-labelledby="li-h">
+    <div class="sec-head">
+      <h2 id="li-h">8. What this can&rsquo;t see</h2>
+    </div>
+    <div id="li-body" class="body"><p class="na">Loading&hellip;</p></div>
+  </section>
+
+  <section id="credit" class="jd-section" aria-labelledby="cr-h">
+    <h2 id="cr-h">9. Data and credit</h2>
+    <ul class="credits">
+      <li>NOAA GEFS, NBM and HRRR: U.S. Government work, public domain. NBM text via Iowa Environmental Mesonet, Iowa State University.</li>
+      <li>GEFS forecast archive via <a href="https://dynamical.org/" rel="noopener">dynamical.org</a> (CC BY 4.0).</li>
+      <li><a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a> (CC BY 4.0).</li>
+      <li>ECMWF open data (CC BY 4.0). Contains modified ECMWF data; ECMWF does not endorse this site.</li>
+      <li>USDA NRCS SNOTEL snow and precipitation gauges.</li>
+      <li><a href="https://www.sawtoothavalanche.com/" rel="noopener">Sawtooth Avalanche Center</a> and <a href="https://avalanche.org/" rel="noopener">avalanche.org</a> forecast zones.</li>
+      <li>Sun Valley snow stake camera.</li>
+      <li>NCEP/NCAR Reanalysis 1, NOAA Physical Sciences Laboratory.</li>
+      <li id="credit-nws" hidden></li>
+    </ul>
+    <p id="sources" class="fine"></p>
+    <p class="fine">A personal, non-commercial project. Not an official forecast and not an avalanche forecast.</p>
+  </section>
+
+  <noscript><p class="jd-status jd-status-warning">This page needs JavaScript to draw the forecast.</p></noscript>
+
+  <p class="back"><a href="index.html">Back to the forecast</a></p>
+
+  <footer class="jd-footer">
+    <p>Eric Jadallah · <a href="mailto:eric@jadallah.io">eric@jadallah.io</a></p>
+    <p><a href="https://jadallah.io/">jadallah.io</a></p>
+  </footer>
+</main>
+
+<script src="assets/details.js" defer></script>
+</body>
+</html>
