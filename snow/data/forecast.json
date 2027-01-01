@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T12:27Z",
+ "generated_utc": "2027-01-01T16:55Z",
  "init_utc": "2027-01-01T00:00Z",
  "version": "live-3 (first-chair windows; liquid_v1 + liquid_win_v1, snow chain 2026-12-31)",
  "sources": [
@@ -23,13 +23,13 @@
   },
   {
    "name": "SNOTEL",
-   "init_utc": "2027-01-01T12:00Z",
+   "init_utc": "2027-01-01T16:00Z",
    "ok": true,
    "note": ""
   },
   {
    "name": "Snow stake camera",
-   "init_utc": "2027-01-01T12:27Z",
+   "init_utc": "2027-01-01T16:55Z",
    "ok": true,
    "note": ""
   },
@@ -49,11 +49,11 @@
    "name": "Open-Meteo",
    "init_utc": null,
    "ok": true,
-   "note": "8 models pulled 12:28Z, newest run of each"
+   "note": "8 models pulled 16:55Z, newest run of each"
   },
   {
    "name": "NWS forecast",
-   "init_utc": "2027-01-01T11:30Z",
+   "init_utc": "2027-01-01T12:15Z",
    "ok": true,
    "note": "comparison only, not a model input; 1 active alert"
   }
@@ -127,7 +127,7 @@
     "end_utc": "2027-01-01T16:00Z",
     "hours": 17.0,
     "model_covers_h": 16.0,
-    "status": "in_progress"
+    "status": "ended"
    },
    "day": {
     "label": "Fri 9 am to 4 pm MST",
@@ -135,7 +135,7 @@
     "end_utc": "2027-01-01T23:00Z",
     "hours": 7.0,
     "model_covers_h": 7.0,
-    "status": "ahead"
+    "status": "in_progress"
    },
    "over": false
   },
@@ -530,20 +530,19 @@
     "grid_y": 93,
     "cell_elev_ft": 8163,
     "cell_elev_note": "elevation of the NWS 2.5 km grid cell, not of the point",
-    "updated_utc": "2027-01-01T11:30Z",
+    "updated_utc": "2027-01-01T12:15Z",
     "ski_days": [
      {
       "lead_day": 1,
       "ski_date": "2027-01-01",
       "night": {
-       "snow_in": 0.4,
-       "liquid_in": 0.02,
+       "snow_in": 0.2,
+       "liquid_in": 0.01,
        "hours": 17.0,
-       "covered_h": 16.0,
+       "covered_h": 10.0,
        "complete": false,
        "aligned": false,
        "nws_periods_utc": [
-        "Fri 00Z-06Z",
         "Fri 06Z-12Z",
         "Fri 12Z-18Z"
        ],
@@ -885,25 +884,24 @@
     "grid_y": 93,
     "cell_elev_ft": 7556,
     "cell_elev_note": "elevation of the NWS 2.5 km grid cell, not of the point",
-    "updated_utc": "2027-01-01T11:30Z",
+    "updated_utc": "2027-01-01T12:15Z",
     "ski_days": [
      {
       "lead_day": 1,
       "ski_date": "2027-01-01",
       "night": {
-       "snow_in": 0.4,
-       "liquid_in": 0.02,
+       "snow_in": 0.2,
+       "liquid_in": 0.01,
        "hours": 17.0,
-       "covered_h": 16.0,
+       "covered_h": 10.0,
        "complete": false,
        "aligned": false,
        "nws_periods_utc": [
-        "Fri 00Z-06Z",
         "Fri 06Z-12Z",
         "Fri 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 4000,
+        "mean": 3900,
         "max": 4200
        },
        "temp_f": {
@@ -1588,18 +1586,8 @@
   ],
   "periods": [
    {
-    "name": "Overnight",
-    "start": "2027-01-01T05:00:00-07:00",
-    "end": "2027-01-01T06:00:00-07:00",
-    "is_daytime": false,
-    "temp_f": 17,
-    "wind": "W 3 mph",
-    "short": "Mostly Cloudy",
-    "detail": "Mostly cloudy. Low around 17, with temperatures rising to around 19 overnight. West wind around 3 mph."
-   },
-   {
     "name": "New Year's Day",
-    "start": "2027-01-01T06:00:00-07:00",
+    "start": "2027-01-01T08:00:00-07:00",
     "end": "2027-01-01T18:00:00-07:00",
     "is_daytime": true,
     "temp_f": 28,
@@ -1608,7 +1596,7 @@
     "detail": "Snow after noon. Mostly cloudy. High near 28, with temperatures falling to around 25 in the afternoon. East wind around 6 mph. Chance of precipitation is 90%. New snow accumulation of 3 to 7 inches possible."
    },
    {
-    "name": "Friday Night",
+    "name": "Tonight",
     "start": "2027-01-01T18:00:00-07:00",
     "end": "2027-01-02T06:00:00-07:00",
     "is_daytime": false,
@@ -1625,7 +1613,7 @@
     "temp_f": 29,
     "wind": "S 3 to 9 mph",
     "short": "Snow",
-    "detail": "Snow before 5pm. Cloudy, with a high near 29. South wind 3 to 9 mph. Chance of precipitation is 100%. New snow accumulation of 3 to 7 inches possible."
+    "detail": "Snow before 5pm. Cloudy. High near 29, with temperatures falling to around 26 in the afternoon. South wind 3 to 9 mph. Chance of precipitation is 100%. New snow accumulation of 3 to 7 inches possible."
    },
    {
     "name": "Saturday Night",
@@ -1635,7 +1623,7 @@
     "temp_f": 8,
     "wind": "NW 6 to 12 mph",
     "short": "Partly Cloudy",
-    "detail": "Partly cloudy, with a low around 8. Northwest wind 6 to 12 mph. Little or no snow accumulation expected."
+    "detail": "Partly cloudy, with a low around 8. Wind chill values as low as -1. Northwest wind 6 to 12 mph. Little or no snow accumulation expected."
    },
    {
     "name": "Sunday",
@@ -1645,7 +1633,7 @@
     "temp_f": 19,
     "wind": "ENE 2 to 6 mph",
     "short": "Light Snow",
-    "detail": "Snow after 11am. Partly sunny, with a high near 19. Chance of precipitation is 90%. New snow accumulation of 2 to 4 inches possible."
+    "detail": "Snow after 11am. Partly sunny, with a high near 19. East northeast wind 2 to 6 mph. Chance of precipitation is 90%. New snow accumulation of 2 to 4 inches possible."
    },
    {
     "name": "Sunday Night",
@@ -1666,10 +1654,20 @@
     "wind": "W 5 mph",
     "short": "Light Snow Likely",
     "detail": "Snow likely. Partly sunny, with a high near 20. Chance of precipitation is 60%. New snow accumulation of 1 to 2 inches possible."
+   },
+   {
+    "name": "Monday Night",
+    "start": "2027-01-04T18:00:00-07:00",
+    "end": "2027-01-05T06:00:00-07:00",
+    "is_daytime": false,
+    "temp_f": 15,
+    "wind": "ENE 3 mph",
+    "short": "Light Snow Likely",
+    "detail": "Snow likely. Mostly cloudy, with a low around 15. Chance of precipitation is 70%. New snow accumulation of 1 to 3 inches possible."
    }
   ],
   "errors": [],
-  "fetched_utc": "2027-01-01T12:27Z",
+  "fetched_utc": "2027-01-01T16:55Z",
   "link": "https://forecast.weather.gov/MapClick.php?lat=43.6625&lon=-114.3886"
  },
  "points": [
@@ -2148,7 +2146,7 @@
       "summit_gust_est_source": "1.5 x free-air wind at ridge height",
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -2203,7 +2201,9 @@
       },
       "summit_gust_est_mph": 21,
       "summit_gust_est_source": "1.5 x free-air wind at ridge height",
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -3490,7 +3490,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -3543,7 +3543,9 @@
        "dir": "SE",
        "height_ft": 9600
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -4806,7 +4808,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -4860,6 +4862,7 @@
        "height_ft": 9600
       },
       "flags": [
+       "in_progress",
        "base_rain_split_untested"
       ],
       "confidence": "high"
@@ -6133,7 +6136,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -6186,7 +6189,9 @@
        "dir": "S",
        "height_ft": 10500
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "medium"
      },
      "total": {
@@ -7449,7 +7454,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -7502,7 +7507,9 @@
        "dir": "SSE",
        "height_ft": 10500
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -8765,7 +8772,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -8818,7 +8825,9 @@
        "dir": "S",
        "height_ft": 10500
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "medium"
      },
      "total": {
@@ -10081,7 +10090,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -10134,7 +10143,9 @@
        "dir": "SSE",
        "height_ft": 10500
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "medium"
      },
      "total": {
@@ -11397,7 +11408,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -11450,7 +11461,9 @@
        "dir": "S",
        "height_ft": 10500
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -12713,7 +12726,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -12766,7 +12779,9 @@
        "dir": "SSE",
        "height_ft": 10500
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -14029,7 +14044,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -14082,7 +14097,9 @@
        "dir": "S",
        "height_ft": 10500
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -15345,7 +15362,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "medium"
@@ -15398,7 +15415,9 @@
        "dir": "SE",
        "height_ft": 10000
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "medium"
      },
      "total": {
@@ -16661,7 +16680,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -16714,7 +16733,9 @@
        "dir": "SE",
        "height_ft": 9600
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -17978,7 +17999,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -18031,7 +18052,9 @@
        "dir": "SSE",
        "height_ft": 9700
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "medium"
      },
      "total": {
@@ -19295,7 +19318,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -19348,7 +19371,9 @@
        "dir": "SE",
        "height_ft": 9600
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -20613,7 +20638,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -20666,7 +20691,9 @@
        "dir": "SSE",
        "height_ft": 9700
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -21931,7 +21958,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -21984,7 +22011,9 @@
        "dir": "SSE",
        "height_ft": 9700
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -23247,7 +23276,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -23300,7 +23329,9 @@
        "dir": "SE",
        "height_ft": 9600
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -24564,7 +24595,7 @@
       },
       "flags": [
        "starts_before_model_run",
-       "in_progress",
+       "ended",
        "upper_air_one_sample"
       ],
       "confidence": "high"
@@ -24617,7 +24648,9 @@
        "dir": "SE",
        "height_ft": 9600
       },
-      "flags": [],
+      "flags": [
+       "in_progress"
+      ],
       "confidence": "high"
      },
      "total": {
@@ -25627,7 +25660,8 @@
     "headline": "Groomer day with a dusting: about 0.9 in new",
     "reasons": [
      "About 0.9 in of new snow before the lifts open (7 % chance of 3 in or more).",
-     "Yesterday's run had much more for this ski day (0.66 in of water from 4 pm to 4 pm then, 0.23 in now); in the hindcast of 24 h totals, forecasts that dropped like this 1 to 3 days out missed more often, so confidence is one step lower."
+     "Yesterday's run had much more for this ski day (0.66 in of water from 4 pm to 4 pm then, 0.23 in now); in the hindcast of 24 h totals, forecasts that dropped like this 1 to 3 days out missed more often, so confidence is one step lower.",
+     "This morning's snow has already fallen; the amount here is the forecast made before it, not a measurement."
     ],
     "confidence": "medium",
     "components": {
@@ -25679,7 +25713,7 @@
     "ski_date": "2027-01-01",
     "night_snow_in": 0.9,
     "day_snow_in": 0.45,
-    "snow_day_ended": false,
+    "snow_day_ended": true,
     "ski_day_over": false
    },
    {
@@ -25998,7 +26032,7 @@
        "W": 0,
        "NW": 0
       },
-      "new_snow_48h_in": 8.4,
+      "new_snow_48h_in": 7.9,
       "confidence": "normal",
       "notes": [
        "No station in band below_7000: water taken from the zone's other stations.",
@@ -27513,8 +27547,8 @@
    {
     "model": "HRRR",
     "liquid_in_by_day": [
-     0.77,
-     null,
+     0.91,
+     0.52,
      null,
      null,
      null,
@@ -27526,25 +27560,25 @@
    {
     "model": "NBM",
     "liquid_in_by_day": [
-     1.02,
-     0.48,
-     0.14,
+     1.06,
+     0.53,
      0.17,
-     0.4,
-     0.83,
-     0.4
+     0.24,
+     0.76,
+     1.02,
+     0.54
     ],
     "source": "Open-Meteo ncep_nbm_conus"
    },
    {
     "model": "ECMWF IFS 9 km",
     "liquid_in_by_day": [
-     1.13,
+     0.96,
      0.3,
-     0.38,
-     0.35,
-     0.9,
-     1.61,
+     0.22,
+     0.11,
+     0.57,
+     1.31,
      0.61
     ],
     "source": "Open-Meteo ecmwf_ifs"
@@ -27552,12 +27586,12 @@
    {
     "model": "ECMWF IFS 0.25",
     "liquid_in_by_day": [
-     1.28,
-     0.28,
-     0.44,
-     0.44,
-     1.0,
-     1.83,
+     1.09,
+     0.27,
+     0.27,
+     0.15,
+     0.7,
+     1.44,
      0.67
     ],
     "source": "Open-Meteo ecmwf_ifs025"

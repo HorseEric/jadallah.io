@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T12:27Z",
+ "generated_utc": "2027-01-01T16:55Z",
  "night": {
   "window": "night",
   "example_label": "Thu 4 pm to Fri 9 am MST",
@@ -6365,15 +6365,15 @@
     "valid_date": "2027-01-01",
     "pid": "601",
     "name": "Lost-Wood Divide",
-    "reason": "not in yet (no gauge total for this morning)",
-    "qc": null
+    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
+    "qc": "prelim"
    },
    {
     "valid_date": "2027-01-01",
     "pid": "490",
     "name": "Galena Summit",
-    "reason": "not in yet (no gauge total for this morning)",
-    "qc": null
+    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
+    "qc": "prelim"
    },
    {
     "valid_date": "2027-01-01",
