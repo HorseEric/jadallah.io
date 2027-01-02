@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T07:20Z",
+ "generated_utc": "2027-01-02T15:48Z",
  "night": {
   "window": "night",
   "example_label": "Fri 4 pm to Sat 8:30 am PST",
@@ -7626,9 +7626,30 @@
  },
  "rows_kind": "24 h ending 4 am PST (12 UTC) product",
  "skipped": {
-  "note": "Mornings in the last 14 days that are left out of the table: 3 station-mornings (0 not final or not in yet, 3 with a flagged gauge reading or no forecast). A morning is scored only when the gauge total is final and carries no flag, the same rule as the hindcast; mornings that are not final yet come in on a later run.",
+  "note": "Mornings in the last 14 days that are left out of the table: 6 station-mornings (3 not final or not in yet, 3 with a flagged gauge reading or no forecast). A morning is scored only when the gauge total is final and carries no flag, the same rule as the hindcast; mornings that are not final yet come in on a later run.",
   "window_days": 14,
   "items": [
+   {
+    "valid_date": "2027-01-02",
+    "pid": "mhp",
+    "name": "Mammoth Pass",
+    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
+    "qc": "prelim"
+   },
+   {
+    "valid_date": "2027-01-02",
+    "pid": "846",
+    "name": "Virginia Lakes Ridge",
+    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
+    "qc": "prelim"
+   },
+   {
+    "valid_date": "2027-01-02",
+    "pid": "dan",
+    "name": "Dana Meadows",
+    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
+    "qc": "prelim"
+   },
    {
     "valid_date": "2027-01-01",
     "pid": "mhp",

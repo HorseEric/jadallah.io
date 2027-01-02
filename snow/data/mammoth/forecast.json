@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T07:20Z",
+ "generated_utc": "2027-01-02T15:48Z",
  "init_utc": "2027-01-02T00:00Z",
  "version": "live-3 (first-chair windows; liquid_v1 + liquid_win_v1, snow chain 2026-12-31)",
  "sources": [
@@ -17,13 +17,13 @@
   },
   {
    "name": "NBM",
-   "init_utc": "2027-01-02T01:00Z",
+   "init_utc": "2027-01-02T07:00Z",
    "ok": true,
    "note": "station text near the mountain, kept for later checks; not shown and not a model input"
   },
   {
    "name": "Snow pillows and gauges",
-   "init_utc": "2027-01-02T07:00Z",
+   "init_utc": "2027-01-02T16:00Z",
    "ok": true,
    "note": ""
   },
@@ -35,9 +35,9 @@
   },
   {
    "name": "Mammoth weather network",
-   "init_utc": "2027-01-02T07:00Z",
+   "init_utc": "2027-01-02T15:00Z",
    "ok": true,
-   "note": "newest hour 2027-01-02T07:00Z; latest readings only, not a model input"
+   "note": "newest hour 2027-01-02T15:00Z; latest readings only, not a model input"
   },
   {
    "name": "Analog library",
@@ -54,20 +54,20 @@
   {
    "name": "Open-Meteo",
    "init_utc": null,
-   "ok": false,
-   "note": "pull failed in this run"
+   "ok": true,
+   "note": "8 models pulled 15:51Z, newest run of each"
   },
   {
    "name": "NWS forecast",
-   "init_utc": "2027-01-02T06:30Z",
+   "init_utc": "2027-01-02T11:30Z",
    "ok": true,
-   "note": "comparison only, not a model input; 3 active alerts"
+   "note": "comparison only, not a model input; 1 active alert"
   },
   {
    "name": "Snow depth map",
-   "init_utc": "2027-01-01T06:00Z",
+   "init_utc": "2027-01-02T06:00Z",
    "ok": true,
-   "note": "analysis of 2027-01-01 (already on the page; nothing newer is posted)"
+   "note": "analysis of 2027-01-02"
   }
  ],
  "days": [
@@ -817,55 +817,20 @@
   "note": "NWS forecast shown for comparison; it is not an input to our forecast. NWS snow comes in 6 h periods that do not line up with the 4 pm - 8:30 am and 8:30 am - 4 pm windows; a period partly inside a window is counted by its overlap.",
   "alerts": [
    {
-    "event": "Winter Storm Warning",
-    "headline": "Winter Storm Warning issued January 1 at 3:58PM PST until January 2 at 4:00AM PST by NWS Reno NV",
-    "nws_headline": "WINTER STORM WARNING REMAINS IN EFFECT UNTIL 4 AM PST SATURDAY... ...WINTER STORM WATCH REMAINS IN EFFECT FROM SATURDAY EVENING THROUGH SUNDAY EVENING FOR MONO COUNTY ABOVE 8000 FEET",
-    "what": "For the Winter Storm Warning, Heavy snow. Additional snow accumulations of 8 to 12 inches above 6000 feet, locally up to 18 inches between June Lake and Mammoth Lakes. Additional snow accumulations of 1 to 2 feet above 8000 ft. Wind gusts up to 40 mph along Sierra crest ridges. For the Winter Storm Watch for Mono County above 8000 feet, heavy snow. Snow accumulations between 4 and 12 inches with locally up to 18 inches at the highest mountain peaks. Ridge winds gusting as high as 75 mph.",
-    "onset": "2027-01-01T15:58:00-08:00",
-    "ends": "2027-01-02T04:00:00-08:00",
-    "expires": "2027-01-02T16:00:00-08:00",
-    "severity": "Severe",
-    "certainty": "Likely",
-    "urgency": "Expected",
-    "area": "Mono",
-    "sender": "NWS Reno NV",
-    "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0bf0fadb1b1fa34e5de4a915e9c7e8fbfb7bab92.004.1",
-    "link": "https://forecast.weather.gov/MapClick.php?lat=37.6410&lon=-119.0300"
-   },
-   {
     "event": "Winter Storm Watch",
-    "headline": "Winter Storm Watch issued January 1 at 3:58PM PST until January 3 at 10:00PM PST by NWS Reno NV",
-    "nws_headline": "WINTER STORM WARNING REMAINS IN EFFECT UNTIL 4 AM PST SATURDAY... ...WINTER STORM WATCH REMAINS IN EFFECT FROM SATURDAY EVENING THROUGH SUNDAY EVENING FOR MONO COUNTY ABOVE 8000 FEET",
-    "what": "For the Winter Storm Warning, Heavy snow. Additional snow accumulations of 8 to 12 inches above 6000 feet, locally up to 18 inches between June Lake and Mammoth Lakes. Additional snow accumulations of 1 to 2 feet above 8000 ft. Wind gusts up to 40 mph along Sierra crest ridges. For the Winter Storm Watch for Mono County above 8000 feet, heavy snow. Snow accumulations between 4 and 12 inches with locally up to 18 inches at the highest mountain peaks. Ridge winds gusting as high as 75 mph.",
+    "headline": "Winter Storm Watch issued January 2 at 12:03AM PST until January 3 at 10:00PM PST by NWS Reno NV",
+    "nws_headline": "WINTER STORM WARNING IS CANCELLED... ...WINTER STORM WATCH REMAINS IN EFFECT FROM SATURDAY EVENING THROUGH SUNDAY EVENING FOR MONO COUNTY ABOVE 8000 FEET",
+    "what": "For the Winter Storm Watch for Mono County above 8000 feet, heavy snow. Snow accumulations between 4 and 12 inches with locally up to 18 inches at the highest mountain peaks. Ridge winds gusting as high as 90 mph.",
     "onset": "2027-01-02T22:00:00-08:00",
     "ends": "2027-01-03T22:00:00-08:00",
-    "expires": "2027-01-02T16:00:00-08:00",
+    "expires": "2027-01-03T22:00:00-08:00",
     "severity": "Severe",
     "certainty": "Possible",
     "urgency": "Future",
     "area": "Mono",
     "sender": "NWS Reno NV",
-    "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0bf0fadb1b1fa34e5de4a915e9c7e8fbfb7bab92.004.2",
+    "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eb70133b75b1b973fa211f1b23b02068dc9afc24.002.2",
     "link": "https://forecast.weather.gov/MapClick.php?lat=37.6410&lon=-119.0300"
-   },
-   {
-    "event": "Avalanche Warning",
-    "headline": "Avalanche Warning issued January 1 at 5:57AM PST by NWS Reno NV",
-    "nws_headline": null,
-    "what": null,
-    "onset": "2027-01-01T05:57:00-08:00",
-    "ends": null,
-    "expires": "2027-01-02T07:00:00-08:00",
-    "severity": null,
-    "certainty": null,
-    "urgency": null,
-    "area": "Mono",
-    "sender": "NWS Reno NV",
-    "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.53f63b8ff27ac990d089623b0ee7651cdfc9851c.001.1",
-    "link": "https://www.esavalanche.org/",
-    "kind": "avalanche",
-    "link_text": "Eastern Sierra Avalanche Center",
-    "note": "Issued by the avalanche center through the NWS. Headline only: read the center's own forecast."
    }
   ],
   "alerts_ok": true,
@@ -879,14 +844,14 @@
     "grid_y": 17,
     "cell_elev_ft": 9872,
     "cell_elev_note": "elevation of the NWS 2.5 km grid cell, not of the point",
-    "updated_utc": "2027-01-02T06:30Z",
+    "updated_utc": "2027-01-02T11:30Z",
     "ski_days": [
      {
       "lead_day": 1,
       "ski_date": "2027-01-02",
       "night": {
-       "snow_in": 0.3,
-       "liquid_in": 0.05,
+       "snow_in": 0.1,
+       "liquid_in": 0.02,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -897,12 +862,12 @@
         "Sat 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 4600,
-        "max": 6100
+        "mean": 4100,
+        "max": 5400
        },
        "temp_f": {
         "min": 13.0,
-        "max": 25.0
+        "max": 23.0
        },
        "gust_mph": 35.0
       },
@@ -927,7 +892,7 @@
        },
        "gust_mph": 29.0
       },
-      "total_snow_in": 0.3
+      "total_snow_in": 0.1
      },
      {
       "lead_day": 2,
@@ -1228,14 +1193,14 @@
     "grid_y": 18,
     "cell_elev_ft": 8809,
     "cell_elev_note": "elevation of the NWS 2.5 km grid cell, not of the point",
-    "updated_utc": "2027-01-02T04:22Z",
+    "updated_utc": "2027-01-02T11:30Z",
     "ski_days": [
      {
       "lead_day": 1,
       "ski_date": "2027-01-02",
       "night": {
-       "snow_in": 0.3,
-       "liquid_in": 0.02,
+       "snow_in": 0.1,
+       "liquid_in": 0.0,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1246,12 +1211,12 @@
         "Sat 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 4600,
-        "max": 6100
+        "mean": 4100,
+        "max": 5400
        },
        "temp_f": {
         "min": 17.0,
-        "max": 28.0
+        "max": 26.0
        },
        "gust_mph": 36.0
       },
@@ -1276,14 +1241,14 @@
        },
        "gust_mph": 29.0
       },
-      "total_snow_in": 0.3
+      "total_snow_in": 0.1
      },
      {
       "lead_day": 2,
       "ski_date": "2027-01-03",
       "night": {
-       "snow_in": 2.9,
-       "liquid_in": 0.21,
+       "snow_in": 3.8,
+       "liquid_in": 0.29,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1304,8 +1269,8 @@
        "gust_mph": 52.0
       },
       "day": {
-       "snow_in": 6.1,
-       "liquid_in": 0.48,
+       "snow_in": 9.4,
+       "liquid_in": 0.77,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1324,14 +1289,14 @@
        },
        "gust_mph": 52.0
       },
-      "total_snow_in": 9.0
+      "total_snow_in": 13.2
      },
      {
       "lead_day": 3,
       "ski_date": "2027-01-04",
       "night": {
-       "snow_in": 0.0,
-       "liquid_in": 0.04,
+       "snow_in": 1.6,
+       "liquid_in": 0.12,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1352,7 +1317,7 @@
        "gust_mph": 60.0
       },
       "day": {
-       "snow_in": 0.0,
+       "snow_in": 0.2,
        "liquid_in": 0.01,
        "hours": 7.5,
        "covered_h": 7.5,
@@ -1372,14 +1337,14 @@
        },
        "gust_mph": 36.0
       },
-      "total_snow_in": 0.0
+      "total_snow_in": 1.8
      },
      {
       "lead_day": 4,
       "ski_date": "2027-01-05",
       "night": {
        "snow_in": 0.8,
-       "liquid_in": 0.1,
+       "liquid_in": 0.08,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1400,8 +1365,8 @@
        "gust_mph": 44.0
       },
       "day": {
-       "snow_in": 0.6,
-       "liquid_in": 0.1,
+       "snow_in": 0.5,
+       "liquid_in": 0.06,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1420,14 +1385,14 @@
        },
        "gust_mph": 41.0
       },
-      "total_snow_in": 1.4
+      "total_snow_in": 1.3
      },
      {
       "lead_day": 5,
       "ski_date": "2027-01-06",
       "night": {
-       "snow_in": 1.6,
-       "liquid_in": 0.23,
+       "snow_in": 0.0,
+       "liquid_in": 0.04,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1438,18 +1403,18 @@
         "Wed 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 8100,
+        "mean": 8000,
         "max": 8300
        },
        "temp_f": {
-        "min": 35.0,
-        "max": 36.0
+        "min": 34.0,
+        "max": 35.0
        },
        "gust_mph": 66.0
       },
       "day": {
-       "snow_in": 0.8,
-       "liquid_in": 0.14,
+       "snow_in": 0.6,
+       "liquid_in": 0.09,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1459,23 +1424,23 @@
         "Wed 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 8200,
-        "max": 8300
+        "mean": 7900,
+        "max": 8100
        },
        "temp_f": {
         "min": 34.0,
-        "max": 36.0
+        "max": 35.0
        },
        "gust_mph": 62.0
       },
-      "total_snow_in": 2.4
+      "total_snow_in": 0.6
      },
      {
       "lead_day": 6,
       "ski_date": "2027-01-07",
       "night": {
-       "snow_in": 4.0,
-       "liquid_in": 0.69,
+       "snow_in": 5.1,
+       "liquid_in": 0.64,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1486,18 +1451,18 @@
         "Thu 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 7700,
-        "max": 8100
+        "mean": 7400,
+        "max": 8000
        },
        "temp_f": {
-        "min": 32.0,
-        "max": 35.0
+        "min": 31.0,
+        "max": 34.0
        },
        "gust_mph": 68.0
       },
       "day": {
-       "snow_in": 1.9,
-       "liquid_in": 0.25,
+       "snow_in": 2.1,
+       "liquid_in": 0.24,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1507,23 +1472,23 @@
         "Thu 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 7300,
-        "max": 7300
+        "mean": 6800,
+        "max": 6800
        },
        "temp_f": {
         "min": 31.0,
-        "max": 32.0
+        "max": 31.0
        },
        "gust_mph": 64.0
       },
-      "total_snow_in": 5.9
+      "total_snow_in": 7.2
      },
      {
       "lead_day": 7,
       "ski_date": "2027-01-08",
       "night": {
-       "snow_in": 0.6,
-       "liquid_in": 0.11,
+       "snow_in": 0.0,
+       "liquid_in": 0.01,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1534,18 +1499,18 @@
         "Fri 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 5700,
-        "max": 6900
+        "mean": 5600,
+        "max": 6500
        },
        "temp_f": {
         "min": 25.0,
         "max": 30.0
        },
-       "gust_mph": 52.0
+       "gust_mph": 43.0
       },
       "day": {
        "snow_in": 0.0,
-       "liquid_in": 0.0,
+       "liquid_in": 0.01,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1555,16 +1520,16 @@
         "Fri 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 6100,
-        "max": 6800
+        "mean": 6200,
+        "max": 7000
        },
        "temp_f": {
         "min": 28.0,
         "max": 36.0
        },
-       "gust_mph": 26.0
+       "gust_mph": 24.0
       },
-      "total_snow_in": 0.6
+      "total_snow_in": 0.0
      }
     ]
    },
@@ -1577,14 +1542,14 @@
     "grid_y": 18,
     "cell_elev_ft": 8809,
     "cell_elev_note": "elevation of the NWS 2.5 km grid cell, not of the point",
-    "updated_utc": "2027-01-02T04:22Z",
+    "updated_utc": "2027-01-02T11:30Z",
     "ski_days": [
      {
       "lead_day": 1,
       "ski_date": "2027-01-02",
       "night": {
-       "snow_in": 0.3,
-       "liquid_in": 0.02,
+       "snow_in": 0.1,
+       "liquid_in": 0.0,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1595,12 +1560,12 @@
         "Sat 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 4600,
-        "max": 6100
+        "mean": 4100,
+        "max": 5400
        },
        "temp_f": {
         "min": 17.0,
-        "max": 28.0
+        "max": 26.0
        },
        "gust_mph": 36.0
       },
@@ -1625,14 +1590,14 @@
        },
        "gust_mph": 29.0
       },
-      "total_snow_in": 0.3
+      "total_snow_in": 0.1
      },
      {
       "lead_day": 2,
       "ski_date": "2027-01-03",
       "night": {
-       "snow_in": 2.9,
-       "liquid_in": 0.21,
+       "snow_in": 3.8,
+       "liquid_in": 0.29,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1653,8 +1618,8 @@
        "gust_mph": 52.0
       },
       "day": {
-       "snow_in": 6.1,
-       "liquid_in": 0.48,
+       "snow_in": 9.4,
+       "liquid_in": 0.77,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1673,14 +1638,14 @@
        },
        "gust_mph": 52.0
       },
-      "total_snow_in": 9.0
+      "total_snow_in": 13.2
      },
      {
       "lead_day": 3,
       "ski_date": "2027-01-04",
       "night": {
-       "snow_in": 0.0,
-       "liquid_in": 0.04,
+       "snow_in": 1.6,
+       "liquid_in": 0.12,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1701,7 +1666,7 @@
        "gust_mph": 60.0
       },
       "day": {
-       "snow_in": 0.0,
+       "snow_in": 0.2,
        "liquid_in": 0.01,
        "hours": 7.5,
        "covered_h": 7.5,
@@ -1721,14 +1686,14 @@
        },
        "gust_mph": 36.0
       },
-      "total_snow_in": 0.0
+      "total_snow_in": 1.8
      },
      {
       "lead_day": 4,
       "ski_date": "2027-01-05",
       "night": {
        "snow_in": 0.8,
-       "liquid_in": 0.1,
+       "liquid_in": 0.08,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1749,8 +1714,8 @@
        "gust_mph": 44.0
       },
       "day": {
-       "snow_in": 0.6,
-       "liquid_in": 0.1,
+       "snow_in": 0.5,
+       "liquid_in": 0.06,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1769,14 +1734,14 @@
        },
        "gust_mph": 41.0
       },
-      "total_snow_in": 1.4
+      "total_snow_in": 1.3
      },
      {
       "lead_day": 5,
       "ski_date": "2027-01-06",
       "night": {
-       "snow_in": 1.6,
-       "liquid_in": 0.23,
+       "snow_in": 0.0,
+       "liquid_in": 0.04,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1787,18 +1752,18 @@
         "Wed 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 8100,
+        "mean": 8000,
         "max": 8300
        },
        "temp_f": {
-        "min": 35.0,
-        "max": 36.0
+        "min": 34.0,
+        "max": 35.0
        },
        "gust_mph": 66.0
       },
       "day": {
-       "snow_in": 0.8,
-       "liquid_in": 0.14,
+       "snow_in": 0.6,
+       "liquid_in": 0.09,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1808,23 +1773,23 @@
         "Wed 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 8200,
-        "max": 8300
+        "mean": 7900,
+        "max": 8100
        },
        "temp_f": {
         "min": 34.0,
-        "max": 36.0
+        "max": 35.0
        },
        "gust_mph": 62.0
       },
-      "total_snow_in": 2.4
+      "total_snow_in": 0.6
      },
      {
       "lead_day": 6,
       "ski_date": "2027-01-07",
       "night": {
-       "snow_in": 4.0,
-       "liquid_in": 0.69,
+       "snow_in": 5.1,
+       "liquid_in": 0.64,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1835,18 +1800,18 @@
         "Thu 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 7700,
-        "max": 8100
+        "mean": 7400,
+        "max": 8000
        },
        "temp_f": {
-        "min": 32.0,
-        "max": 35.0
+        "min": 31.0,
+        "max": 34.0
        },
        "gust_mph": 68.0
       },
       "day": {
-       "snow_in": 1.9,
-       "liquid_in": 0.25,
+       "snow_in": 2.1,
+       "liquid_in": 0.24,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1856,23 +1821,23 @@
         "Thu 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 7300,
-        "max": 7300
+        "mean": 6800,
+        "max": 6800
        },
        "temp_f": {
         "min": 31.0,
-        "max": 32.0
+        "max": 31.0
        },
        "gust_mph": 64.0
       },
-      "total_snow_in": 5.9
+      "total_snow_in": 7.2
      },
      {
       "lead_day": 7,
       "ski_date": "2027-01-08",
       "night": {
-       "snow_in": 0.6,
-       "liquid_in": 0.11,
+       "snow_in": 0.0,
+       "liquid_in": 0.01,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1883,18 +1848,18 @@
         "Fri 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 5700,
-        "max": 6900
+        "mean": 5600,
+        "max": 6500
        },
        "temp_f": {
         "min": 25.0,
         "max": 30.0
        },
-       "gust_mph": 52.0
+       "gust_mph": 43.0
       },
       "day": {
        "snow_in": 0.0,
-       "liquid_in": 0.0,
+       "liquid_in": 0.01,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1904,33 +1869,23 @@
         "Fri 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 6100,
-        "max": 6800
+        "mean": 6200,
+        "max": 7000
        },
        "temp_f": {
         "min": 28.0,
         "max": 36.0
        },
-       "gust_mph": 26.0
+       "gust_mph": 24.0
       },
-      "total_snow_in": 0.6
+      "total_snow_in": 0.0
      }
     ]
    }
   ],
   "periods": [
    {
-    "name": "Tonight",
-    "start": "2027-01-01T23:00:00-08:00",
-    "end": "2027-01-02T06:00:00-08:00",
-    "is_daytime": false,
-    "temp_f": 17,
-    "wind": "SW 10 to 15 mph",
-    "short": "Chance Light Snow",
-    "detail": "A chance of snow before 4am. Mostly cloudy, with a low around 17. Southwest wind 10 to 15 mph, with gusts as high as 40 mph. Chance of precipitation is 40%."
-   },
-   {
-    "name": "Saturday",
+    "name": "Today",
     "start": "2027-01-02T06:00:00-08:00",
     "end": "2027-01-02T18:00:00-08:00",
     "is_daytime": true,
@@ -1940,7 +1895,7 @@
     "detail": "Mostly sunny, with a high near 22. Southwest wind around 10 mph, with gusts as high as 35 mph."
    },
    {
-    "name": "Saturday Night",
+    "name": "Tonight",
     "start": "2027-01-02T18:00:00-08:00",
     "end": "2027-01-03T06:00:00-08:00",
     "is_daytime": false,
@@ -1987,7 +1942,7 @@
     "temp_f": 24,
     "wind": "SW 10 to 15 mph",
     "short": "Light Snow Likely",
-    "detail": "Snow likely. Mostly cloudy, with a low around 24. New snow accumulation of around one inch possible."
+    "detail": "Snow likely. Mostly cloudy, with a low around 24. Southwest wind 10 to 15 mph, with gusts as high as 45 mph. Chance of precipitation is 60%. New snow accumulation of around one inch possible."
    },
    {
     "name": "Tuesday",
@@ -1998,10 +1953,20 @@
     "wind": "SW 10 to 15 mph",
     "short": "Light Snow Likely",
     "detail": "Snow likely. Mostly cloudy, with a high near 35. New snow accumulation of less than one inch possible."
+   },
+   {
+    "name": "Tuesday Night",
+    "start": "2027-01-05T18:00:00-08:00",
+    "end": "2027-01-06T06:00:00-08:00",
+    "is_daytime": false,
+    "temp_f": 30,
+    "wind": "SW 10 to 25 mph",
+    "short": "Chance Light Snow",
+    "detail": "A chance of snow. Mostly cloudy, with a low around 30."
    }
   ],
   "errors": [],
-  "fetched_utc": "2027-01-02T07:20Z",
+  "fetched_utc": "2027-01-02T15:48Z",
   "link": "https://forecast.weather.gov/MapClick.php?lat=37.6410&lon=-119.0300"
  },
  "points": [
@@ -27346,7 +27311,7 @@
        "W": 0,
        "NW": 0
       },
-      "new_snow_48h_in": 15.5,
+      "new_snow_48h_in": 6.0,
       "confidence": "normal",
       "notes": [
        "No station in band above_10000: water taken from the zone's other stations.",
@@ -27913,6 +27878,110 @@
   "point": "mammoth_mid",
   "by_model": [
    {
+    "model": "GFS",
+    "liquid_in_by_day": [
+     0.04,
+     1.79,
+     0.1,
+     0.38,
+     0.09,
+     0.26,
+     0.0
+    ],
+    "source": "Open-Meteo gfs_global"
+   },
+   {
+    "model": "HRRR",
+    "liquid_in_by_day": [
+     0.02,
+     2.16,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "source": "Open-Meteo ncep_hrrr_conus"
+   },
+   {
+    "model": "NBM",
+    "liquid_in_by_day": [
+     0.04,
+     1.74,
+     0.0,
+     0.23,
+     0.22,
+     0.38,
+     0.0
+    ],
+    "source": "Open-Meteo ncep_nbm_conus"
+   },
+   {
+    "model": "ECMWF IFS 9 km",
+    "liquid_in_by_day": [
+     0.01,
+     1.34,
+     0.12,
+     0.3,
+     0.51,
+     1.03,
+     0.0
+    ],
+    "source": "Open-Meteo ecmwf_ifs"
+   },
+   {
+    "model": "ECMWF IFS 0.25",
+    "liquid_in_by_day": [
+     0.02,
+     1.25,
+     0.06,
+     0.19,
+     0.34,
+     0.68,
+     0.0
+    ],
+    "source": "Open-Meteo ecmwf_ifs025"
+   },
+   {
+    "model": "ICON",
+    "liquid_in_by_day": [
+     0.02,
+     1.32,
+     0.1,
+     0.12,
+     0.27,
+     1.25,
+     null
+    ],
+    "source": "Open-Meteo icon_global"
+   },
+   {
+    "model": "GEM",
+    "liquid_in_by_day": [
+     0.0,
+     0.21,
+     0.0,
+     0.0,
+     0.04,
+     0.22,
+     0.0
+    ],
+    "source": "Open-Meteo gem_global"
+   },
+   {
+    "model": "ECMWF AIFS",
+    "liquid_in_by_day": [
+     0.01,
+     1.29,
+     0.21,
+     0.27,
+     1.23,
+     0.09,
+     0.0
+    ],
+    "source": "Open-Meteo ecmwf_aifs025_single"
+   },
+   {
     "model": "GEFS mean (raw)",
     "liquid_in_by_day": [
      0.01,
@@ -27922,10 +27991,21 @@
      0.25,
      0.41,
      0.0
-    ]
+    ],
+    "source": "GEFS 31-member mean, nearest 0.25 deg cell, uncalibrated"
    }
   ],
-  "note": "Open-Meteo pull failed in this run."
+  "ours_p50_in_by_day": [
+   0.0,
+   1.38,
+   0.0,
+   0.06,
+   0.23,
+   0.31,
+   0.0
+  ],
+  "attribution": "Weather data by Open-Meteo.com (CC BY 4.0)",
+  "note": "Each model is its newest run at pull time (a mix of 00Z and later runs), 24 h totals for the same 24 h windows ending 4 am PST (not the first-chair windows). NBM here is the gridded NBM from Open-Meteo, not the NWS station text."
  },
  "limits": [
   "Graded on Mammoth's own measurements, winters 2020-21 to 2026-27; every winter was forecast by models that never saw it. Water is graded at 14 snow pillows and gauges up to 55 km away (the scoreboard). Snow on the mountain is graded against one laser depth sensor at McCoy Station height and the ski patrol's 24 h board near Main Lodge.",

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T07:20Z",
+ "generated_utc": "2027-01-02T15:48Z",
  "default": "sun_valley",
  "note": "One entry per mountain, in tab order. Paths are relative to the page. The un-prefixed files data/forecast.json, data/obs.json, data/scoreboard.json, data/scoreboard_live.json and img/stake.jpg are copies of the default mountain's files, kept only until the page reads this file (temporary).",
  "sites": [

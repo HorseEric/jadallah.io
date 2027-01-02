@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T07:19Z",
+ "generated_utc": "2027-01-02T15:47Z",
  "night": {
   "window": "night",
   "example_label": "Fri 4 pm to Sat 9 am MST",
@@ -6296,9 +6296,30 @@
  },
  "rows_kind": "24 h ending 5 am MST (12 UTC) product",
  "skipped": {
-  "note": "Mornings in the last 14 days that are left out of the table: 14 station-mornings (4 not final or not in yet, 10 with a flagged gauge reading or no forecast). A morning is scored only when the gauge total is final and carries no flag, the same rule as the hindcast; mornings that are not final yet come in on a later run.",
+  "note": "Mornings in the last 14 days that are left out of the table: 17 station-mornings (5 not final or not in yet, 12 with a flagged gauge reading or no forecast). A morning is scored only when the gauge total is final and carries no flag, the same rule as the hindcast; mornings that are not final yet come in on a later run.",
   "window_days": 14,
   "items": [
+   {
+    "valid_date": "2027-01-02",
+    "pid": "601",
+    "name": "Lost-Wood Divide",
+    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
+    "qc": "prelim"
+   },
+   {
+    "valid_date": "2027-01-02",
+    "pid": "490",
+    "name": "Galena Summit",
+    "reason": "gauge flagged: the snow pillow gained at least 0.2 in more water than the gauge caught; also not final yet",
+    "qc": "pillow>gauge;prelim"
+   },
+   {
+    "valid_date": "2027-01-02",
+    "pid": "450",
+    "name": "Dollarhide Summit",
+    "reason": "gauge flagged: the snow pillow gained at least 0.2 in more water than the gauge caught; also not final yet",
+    "qc": "pillow>gauge;prelim"
+   },
    {
     "valid_date": "2027-01-01",
     "pid": "601",
