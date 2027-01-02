@@ -327,3 +327,20 @@ details.numbers > .charts { margin-top: var(--space-12); }
 .back a { font-weight: 600; text-underline-offset: 3px; margin-right: var(--space-12); }
 .back a::before { content: "\2190  "; }
 .jd-header .back { margin-top: var(--space-8); }
+
+/* ---------- the mountain switch (same as the main page): shown only when there are two or more mountains ---------- */
+.mtn-tabs { display: flex; flex-wrap: wrap; gap: 0 var(--space-24); margin: var(--space-12) 0 0; }
+.mtn-tabs[hidden] { display: none; }
+.mtn-tab { display: inline-flex; align-items: baseline; gap: var(--space-6); padding: 6px 0 5px; font-size: 17px; line-height: 22px; color: var(--graphite); text-decoration: none; border-bottom: 3px solid transparent; }
+.mtn-tab b { font-weight: 400; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.mtn-tab span { font-size: var(--t-fine, 13px); color: var(--graphite); }
+.mtn-tab:hover b { text-decoration-thickness: 2px; }
+.mtn-tab[aria-current="page"] { border-bottom-color: var(--ink); }
+.mtn-tab[aria-current="page"] b { font-weight: 600; color: var(--ink); text-decoration: none; }
+.mtn-tab:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+/* a mountain with no stake camera: its instruments, one block each */
+.now-items { display: grid; gap: var(--space-18) var(--space-40); margin-bottom: var(--space-24); }
+.now-items .now-item h3 { margin-top: 0; }
+.now-items .facts { grid-template-columns: 1fr 1fr; }
+.now-items .now-out { grid-column: 1 / -1; margin: 0; }
+@media (min-width: 720px) { .now-items { grid-template-columns: 1fr 1fr; } }

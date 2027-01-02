@@ -2,28 +2,51 @@
    This is the previous single-page script, moved here as it was: the section logic is unchanged. The best-day
    section now lives on the main page (assets/app.js); a first-chair night check was added to the scoreboard.
    The day-by-day numbers on this page are the older 24 h product (days[].kind says which hours).
-   Reads JSON from data/ (falls back to sample/).
+   Reads JSON from data/ (falls back to sample/). MOUNTAINS: data/sites.json lists them (CONTRACT.md "MAMMOTH PAGE
+   CONTRACT"); the one on show is ?m=<id> (none = the default), and two or more are offered as tabs. Without
+   sites.json this page reads the un-prefixed files as it always did. Names, time zone, points, station words,
+   credits and the truth instrument come from the mountain's JSON; BUILTIN below is only the fallback for files
+   written before the second mountain existed.
    Styling is the Jadallah brand kit plus assets/style.css; this file only sets class names, no colours.
    Everything from JSON is written with textContent, never innerHTML. */
 (function () {
   'use strict';
 
-  /* ---------- locations: adding a mountain is a new entry here plus its data folder ---------- */
-  var LOCATIONS = [
-    {
-      id: 'baldy',
-      name: 'Bald Mountain',
-      place: 'Sun Valley, Idaho',
-      group: 'baldy',            // forecast.json points[].group for the ski-mountain points
-      mountain: 'baldy',         // forecast.json best_day.mountain
-      dataDir: 'data',
-      sampleDir: 'sample',
-      timeZone: 'America/Boise',
-      pointLabels: { baldy_summit: 'Summit', baldy_mid: 'Mid', baldy_base: 'Base' },
-      defaultDays: 5,            // days shown before "more"
-      staleHours: 30
-    }
-  ];
+  /* ---------- the built-in mountain: used when neither sites.json nor forecast.json "mountain" says otherwise ---------- */
+  var BUILTIN = {
+    id: 'sun_valley',
+    name: 'Bald Mountain',
+    place: 'Sun Valley, Idaho',
+    short: 'Baldy',
+    group: 'baldy',            // forecast.json points[].group for the ski-mountain points
+    dataDir: 'data',
+    sampleDir: 'sample',
+    timeZone: 'America/Boise',
+    stationWord: 'SNOTEL',     // what the gauged stations are called
+    nbmStation: 'Lost-Wood Divide',
+    avalanche: 'Sawtooth Avalanche Center',
+    defaultDays: 5,            // days shown before "more"
+    staleHours: 30
+  };
+  function str(v) { return typeof v === 'string' && v ? v : null; }
+  /* One mountain as this page uses it: `site` = its sites.json entry (or null), `fc` = its forecast.json (or null). */
+  function mtnProfile(site, fc) {
+    var m = fc && fc.mountain && typeof fc.mountain === 'object' ? fc.mountain : {};
+    site = site || {};
+    var id = str(m.id) || str(site.id) || BUILTIN.id, b = id === BUILTIN.id;
+    function pick(k) { return str(m[k]) || str(site[k]); }
+    var loc = { id: id, builtin: b, dataDir: BUILTIN.dataDir, sampleDir: BUILTIN.sampleDir, defaultDays: BUILTIN.defaultDays, staleHours: BUILTIN.staleHours };
+    loc.name = pick('mountain') || (b ? BUILTIN.name : pick('name') || id);
+    loc.short = pick('short') || (b ? BUILTIN.short : loc.name);
+    loc.place = pick('place') || [pick('name'), pick('region')].filter(Boolean).join(', ') || (b ? BUILTIN.place : '');
+    loc.timeZone = pick('timezone') || (b ? BUILTIN.timeZone : 'UTC');
+    loc.roles = m.roles && typeof m.roles === 'object' ? m.roles : null;
+    loc.group = pick('point_group') || (b ? BUILTIN.group : 'mountain');
+    loc.stationWord = pick('station_label') || (b ? BUILTIN.stationWord : 'station');
+    loc.avalanche = str(get(fc || {}, 'backcountry.avalanche_center')) || (b ? BUILTIN.avalanche : 'Avalanche center');
+    loc.text = fc && fc.page_text && typeof fc.page_text === 'object' ? fc.page_text : {};
+    return loc;
+  }
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   var CLOCK = null;                // a sample set's own clock (sample/clock.json); null = the real clock
@@ -343,12 +366,18 @@
     for (var i = 0; i < d.length; i++) if (d[i].lead_day === lead) return d[i];
     return null;
   }
-  function mountainPoints(fc, loc) {
-    return (Array.isArray(fc.points) ? fc.points : [])
-      .filter(function (p) { return p.group === loc.group; })
+  function mountainPoints(fc, loc) {   // the pids named in mountain.roles, else every point of the mountain's group; highest first
+    var role = {};
+    if (loc.roles) ['summit', 'mid', 'base'].forEach(function (k) { if (str(loc.roles[k])) role[loc.roles[k]] = k; });
+    var pts = (Array.isArray(fc.points) ? fc.points : [])
+      .filter(function (p) { return p && (loc.roles ? !!role[p.pid] : p.group === loc.group); })
       .sort(function (a, b) { return (b.elev_ft || 0) - (a.elev_ft || 0); });
+    loc.roleOf = {};
+    pts.forEach(function (p, i) { loc.roleOf[p.pid] = role[p.pid] || (i === 0 ? 'summit' : i === pts.length - 1 ? 'base' : 'mid'); });
+    return pts;
   }
-  function shortName(p, loc) { return (loc.pointLabels && loc.pointLabels[p.pid]) || p.name || p.pid; }
+  var ROLE_LABEL = { summit: 'Summit', mid: 'Mid', base: 'Base' };
+  function shortName(p, loc) { return (loc.roleOf && ROLE_LABEL[loc.roleOf[p.pid]]) || p.name || p.pid; }
   function leads(fc) {
     var out = (Array.isArray(fc.days) ? fc.days : []).map(function (d) { return d.lead_day; }).filter(isNum);
     if (!out.length) out = [1, 2, 3, 4, 5, 6, 7];
@@ -364,18 +393,39 @@
   /* ---------- header ---------- */
   function renderLocation(loc) {
     var box = $('location');
-    box.textContent = '';
-    if (LOCATIONS.length > 1) {
-      var sel = h('select', { id: 'loc-select', 'aria-label': 'Mountain', on: { change: function () {
-        var u = new URL(window.location.href);
-        u.searchParams.set('loc', sel.value);
-        window.location.href = u.href;
-      } } }, LOCATIONS.map(function (l) { return h('option', { value: l.id, selected: l.id === loc.id, text: l.name }); }));
-      box.appendChild(sel);
-    }
-    box.appendChild(h('span', { class: 'loc-place', text: (LOCATIONS.length > 1 ? ' ' : '') + loc.place }));
+    if (box) box.textContent = loc.place;
     $('page-title').textContent = loc.name + ' snow forecast';
     document.title = loc.name + ' snow forecast: details, Eric Jadallah';
+    if (loc.builtin) return;         // Sun Valley's description and share tags stay as written in the page
+    var set = function (sel, v) { var n = document.querySelector(sel); if (n && v) n.setAttribute('content', v); };
+    var url = document.querySelector('meta[property="og:url"]'), base = url ? String(url.getAttribute('content') || '').split('?')[0] : '';
+    set('meta[name="description"]', 'A personal snow forecast for ' + loc.name + (loc.place ? ', ' + loc.place : '') + ': new snow by elevation one to seven days out, with honest ranges, graded against ground truth.');
+    set('meta[property="og:title"]', loc.name + ' snow forecast');
+    set('meta[property="og:url"]', base ? base + '?m=' + loc.id : null);
+  }
+  /* The words in the page itself that speak of Sun Valley's instruments. Another mountain gets its own from
+     forecast.json page_text{} (or neutral words), and its credits from forecast.json credits[] / attribution[]. */
+  function renderStatic(loc, fc) {
+    if (loc.builtin) {               // the page's own list stands; the depth map's citation takes its "date accessed" from the run
+      var sn = $('credit-snodas'), line = (Array.isArray(fc && fc.attribution) ? fc.attribution : []).filter(function (c) { return typeof c === 'string' && c.indexOf('Map snow depth:') === 0; })[0];
+      if (sn && line) sn.textContent = line;
+      return;
+    }
+    function set(sel, text) { var n = document.querySelector(sel); if (!n) return; n.textContent = text || ''; n.hidden = !text; }
+    var fine = document.querySelectorAll('#snow .sec-head > p.fine');
+    if (fine.length) { var last = fine[fine.length - 1]; last.textContent = str(loc.text.details_snow_truth) || ''; last.hidden = !last.textContent; }
+    set('#score .sec-head .lede', str(loc.text.details_score_lede) || 'How this forecast did against the alternatives, on winters it never saw.');
+    set('#scoreboard .sec-head .lede', str(loc.text.details_scoreboard_lede) || 'Each check with its numbers, the charts, and how recent days turned out.');
+    var ul = document.querySelector('#credit ul.credits');
+    if (ul) {
+      var nws = $('credit-nws'), items = [];
+      (Array.isArray(fc && fc.credits) ? fc.credits : Array.isArray(fc && fc.attribution) ? fc.attribution : []).forEach(function (c) {
+        var text = typeof c === 'string' ? c : c && str(c.text), u = c && typeof c === 'object' ? safeUrl(c.url) : null;
+        if (text) items.push(h('li', null, u ? h('a', { href: u, rel: 'noopener', text: text }) : text));
+      });
+      ul.textContent = '';
+      add(ul, [items.length ? items : h('li', { text: 'Credits not available yet.' }), nws]);
+    }
   }
   function renderIssued(fc, loc) {
     var stamp = fc.generated_utc || fc.init_utc;
@@ -427,7 +477,6 @@
       if (r.lead_day > loc.defaultDays) return 'far out';
       return null;
     }
-    $('best-h').textContent = '1. Best ski day on ' + loc.name;
     var bestDate = h('p', { class: 'best-date', text: top.valid_date ? fmtDay(top.valid_date, { weekday: 'long', month: 'long', day: 'numeric' }) : dayLabel(fc, top.lead_day) });
 
     var pts = mountainPoints(fc, loc);
@@ -602,7 +651,7 @@
       'Everything in this table is for the same 24 h as the snow' + (win ? ' (' + win + ')' : '') + ', mostly the night before you ski. Ridge wind is the free-air wind near summit height, the same over the whole mountain.',
       floorNote ? 'Snow level \u201cvalley floor\u201d: ' + floorNote + '.' : null,
       mixed ? 'The rain/snow split is untested. At long leads it can show some rain above the snow level.' : null,
-      hasWord && dw && isNum(dw.light_at_or_below_pct) && isNum(dw.heavy_above_pct) ? 'Lighter than usual = ' + dw.light_at_or_below_pct + '% water or less; heavier = above ' + dw.heavy_above_pct + '%. \u201cUsual\u201d is this forecast\u2019s own range for Baldy on wet days, not a measurement.' : null,
+      hasWord && dw && isNum(dw.light_at_or_below_pct) && isNum(dw.heavy_above_pct) ? 'Lighter than usual = ' + dw.light_at_or_below_pct + '% water or less; heavier = above ' + dw.heavy_above_pct + '%. \u201cUsual\u201d is this forecast\u2019s own range for ' + loc.short + ' on wet days, not a measurement.' : null,
       gustNote
     ].filter(Boolean);
     var t = table([''].concat(pts.map(function (p) { return shortName(p, loc); })), rows);
@@ -626,7 +675,7 @@
     var disc = h('p', { class: 'jd-callout disclaimer' },
       h('strong', { text: 'Not an avalanche forecast.' }), ' ',
       bc && typeof bc.disclaimer === 'string' ? bc.disclaimer.replace(/^\s*Not an avalanche forecast\.?\s*/i, '') + ' ' : '',
-      url ? h('a', { href: url, rel: 'noopener', text: 'Sawtooth Avalanche Center forecast' }) : null);
+      url ? h('a', { href: url, rel: 'noopener', text: loc.avalanche + ' forecast' }) : null);
     var aspectLabel = bc && typeof bc.aspect_label === 'string' && bc.aspect_label ? bc.aspect_label : 'wind loading, not danger';
     aspectLabel = aspectLabel.charAt(0).toUpperCase() + aspectLabel.slice(1);
     if (!zones.length) { fill('bc-body', [disc, na('Backcountry panel not available yet.')]); return; }
@@ -724,7 +773,7 @@
   }
 
   /* ---------- 4. analogs ---------- */
-  function renderAnalogs(fc) {
+  function renderAnalogs(fc, loc) {
     var an = fc.analogs, dates = an && Array.isArray(an.dates) ? an.dates : [];
     if (!dates.length) { fill('an-body', na('Analog storms not available yet.')); return; }
     var names = {};
@@ -756,7 +805,7 @@
     fill('an-body', [
       isNum(an.lead_day) ? h('h3', { text: 'For ' + dayLabel(fc, an.lead_day) }) : null,
       an.summary ? h('p', { class: 'summary an-summary', text: String(an.summary).replace(/\s*Analogs are context only[^.]*\.\s*$/i, '') }) : null,
-      h('p', { class: 'fine', text: 'Each dot is one nearby SNOTEL station: inches of water (melted) in 24 h. The tick is the middle station. ' +
+      h('p', { class: 'fine', text: 'Each dot is one nearby ' + loc.stationWord + ' station: inches of water (melted) in 24 h. The tick is the middle station. ' +
         (/score/i.test(an.order || '') ? 'Best pattern match first.' : 'In the order the search returned them.') +
         (typeof an.score_meaning === 'string' && an.score_meaning ? ' Match = ' + an.score_meaning + '.' : '') }),
       h('div', { class: 'rows wide-label' }, rows, axisRow(axis, 'in water')),
@@ -842,16 +891,19 @@
           st.note ? h('p', { class: 'fine', text: isNum(st.clearings_24h) ? String(st.note).replace(/\s*The board was (not )?cleared[^.]*in the last 24 h\./i, '') : st.note }) : null,
           src ? h('p', { class: 'fine' }, h('a', { href: src, rel: 'noopener', text: 'Camera source' })) : null),
         fig || na('Camera picture not available yet.')));
-    } else out.push(na('Snow stake reading not available yet.'));
+    } else if (loc.builtin) out.push(na('Snow stake reading not available yet.'));
+    else out.push(nowItems(obs, loc));
 
-    var sn = Array.isArray(obs.snotel) ? obs.snotel : [];
+    // "snotel" is Sun Valley's key; "stations" is the same list under a neutral name, with its own label
+    var sn = Array.isArray(obs.snotel) ? obs.snotel : Array.isArray(obs.stations) ? obs.stations : [];
+    var stWord = Array.isArray(obs.snotel) ? 'SNOTEL' : str(obs.stations_label) || loc.stationWord;
     if (sn.length) {
       var maxW = 0;
       sn.forEach(function (r) { if (isNum(r.water_72h_in)) maxW = Math.max(maxW, r.water_72h_in); });
       var newest = sn.map(function (r) { return r.time_utc; }).filter(Boolean).sort().pop();
       function chg(v) { return isNum(v) ? (v > 0 ? '+' : '') + Math.round(v) : '\u2013'; }
       function pair(a, b, f) { return f(a) + ' / ' + f(b); }
-      var t = table(['SNOTEL station', 'Water 24 / 72 h', 'Depth +/\u2212 24 / 72 h', 'Depth', 'Temp'], sn.slice().sort(function (a, b) { return (b.elev_ft || 0) - (a.elev_ft || 0); }).map(function (r) {
+      var t = table([stWord + ' station', 'Water 24 / 72 h', 'Depth +/\u2212 24 / 72 h', 'Depth', 'Temp'], sn.slice().sort(function (a, b) { return (b.elev_ft || 0) - (a.elev_ft || 0); }).map(function (r) {
         var bar = s('svg', { class: 'obsbar', width: 64, height: 6, 'aria-hidden': 'true' });
         bar.appendChild(s('rect', { class: 'sb-bg', x: 0, y: 2.5, height: 1, width: 64 }));
         if (isNum(r.water_72h_in) && maxW > 0) bar.appendChild(s('rect', { class: 'rb-box', x: 0, y: 0, height: 6, width: 64 * Math.max(0, r.water_72h_in) / maxW }));
@@ -862,11 +914,52 @@
           pair(r.depth_change_24h_in, r.depth_change_72h_in, chg),
           fmtNum(r.depth_in, 0), isNum(r.temp_f) ? Math.round(r.temp_f) + '\u00b0' : '\u2013'] };
       }), 'Inches of water and of snow depth; temperature in \u00b0F. Bar: water in the last 24 h (dark) within the last 72 h (pale).' + (newest ? ' Latest reading ' + fmtWhen(newest, loc.timeZone) + '.' : ''));
-      out.push(scrollTable('SNOTEL observations', t));
+      out.push(scrollTable(stWord + ' observations', t));
+      var stc = (Array.isArray(obs.stations_credits) ? obs.stations_credits : []).filter(function (c) { return c && str(c.text); });
+      if (stc.length) out.push(h('p', { class: 'fine' }, 'Stations: ', stc.map(function (c, i) { var u = safeUrl(c.url); return [i ? ' \u00b7 ' : '', u ? h('a', { href: u, rel: 'noopener', text: c.text }) : c.text]; }), '.'));
       var silent = (Array.isArray(obs.silent) ? obs.silent : []).filter(function (x) { return x && (x.name || x.pid); });
       if (silent.length) out.push(h('p', { class: 'fine', text: 'Not reporting: ' + silent.map(function (x) { return (x.name || x.pid) + (x.note ? ' (' + x.note + ')' : ''); }).join(', ') + '.' }));
-    } else out.push(na('SNOTEL observations not available yet.'));
+    } else out.push(na(stWord + ' observations not available yet.'));
     fill('now-body', out);
+  }
+  /* A mountain with no stake camera: its own instruments from obs.json (sesame, summit, patrol, cues; each may be null),
+     every one with its reading time and its credit. The research site is left out when older than 24 h. */
+  function nowItems(obs, loc) {
+    function obj(v) { return v && typeof v === 'object' ? v : null; }
+    function head(x, dflt) { return (str(x.name) || dflt) + (isNum(x.elev_ft) ? ', ' + fmtFt(x.elev_ft) : ''); }
+    function item(x, dflt, rows, when) {
+      var u = safeUrl(x.link), rs = rows.filter(function (r) { return r[1] !== null; });
+      if (!rs.length) return null;
+      return h('div', { class: 'stake-text now-item' }, h('h3', { text: head(x, dflt) }),
+        h('dl', { class: 'facts' }, rs.map(function (r) { return h('div', null, h('dt', { text: r[0] }), h('dd', { text: r[1] })); }),
+          when ? h('div', null, h('dt', { text: 'Read at' }), h('dd', { text: when + (ago(x.time_utc) ? ' (' + ago(x.time_utc) + ')' : '') })) : null),
+        str(x.note) ? h('p', { class: 'fine', text: x.note }) : null,
+        str(x.credit) ? h('p', { class: 'fine' }, 'Source: ', u ? h('a', { href: u, rel: 'noopener', text: x.credit }) : x.credit, '.') : null);
+    }
+    function inch(v) { return isNum(v) ? fmtSnow(v) + ' in' : null; }
+    var ses = obj(obs.sesame), sm = obj(obs.summit), pat = obj(obs.patrol), cu = obj(obs.cues), out = [];
+    var cuT = cu && parseDate(cu.time_utc);
+    if (cu && (!cuT || (nowMs() - cuT.getTime()) / 36e5 > 24)) cu = null;
+    if (ses) out.push(item(ses, 'Snow study plot', [
+      ['New snow on the board', inch(ses.new_snow_in)],
+      ['Board last cleared', fmtWhen(ses.new_snow_since_utc, loc.timeZone) || (isNum(ses.new_snow_in) ? 'time not known' : null)],
+      ['Snow depth', isNum(ses.depth_in) ? Math.round(ses.depth_in) + ' in' : null],
+      ['Temperature', isNum(ses.temp_f) ? Math.round(ses.temp_f) + '\u00b0F' : null]], fmtWhen(ses.time_utc, loc.timeZone)));
+    if (sm) out.push(item(sm, 'Summit', [
+      ['Wind', sm.wind_mph && isNum(sm.wind_mph.speed) ? fmtWind(sm.wind_mph) : null],
+      ['Temperature', isNum(sm.temp_f) ? Math.round(sm.temp_f) + '\u00b0F' : null]], fmtWhen(sm.time_utc, loc.timeZone)));
+    if (pat) out.push(item(pat, 'Ski patrol storm log', [
+      ['Entry for', pat.date ? fmtDay(pat.date, { weekday: 'short', month: 'short', day: 'numeric' }) : null],
+      ['New snow, 24 h', inch(pat.snow_24h_in)],
+      ['Density', isNum(pat.density_pct) ? fmtNum(pat.density_pct, 0) + '% water' : null]], null));
+    if (cu) out.push(item(cu, 'Research site', [
+      ['Snow depth', isNum(cu.depth_in) ? Math.round(cu.depth_in) + ' in' : null],
+      ['Depth change, 24 h', isNum(cu.depth_change_24h_in) ? (cu.depth_change_24h_in > 0 ? '+' : '') + Math.round(cu.depth_change_24h_in) + ' in' : null]], fmtWhen(cu.time_utc, loc.timeZone)));
+    out = out.filter(Boolean);
+    var links = obj(obs.links) || {}, outs = [];
+    ['webcams', 'snow_report'].forEach(function (k) { var l = obj(links[k]), u = l && safeUrl(l.url); if (u) outs.push(h('a', { href: u, rel: 'noopener', text: str(l.text) || (k === 'webcams' ? 'Resort webcams' : 'Resort snow report') })); });
+    return h('div', { class: 'now-items' }, out.length ? out : na('No live measurements from the mountain right now.'),
+      outs.length ? h('p', { class: 'fine now-out' }, outs.map(function (a, i) { return [i ? ' \u00b7 ' : '', a]; })) : null);
   }
 
   /* ---------- 7. scoreboard ---------- */
@@ -1022,15 +1115,17 @@
   function byModel(list, name) { return (Array.isArray(list) ? list : []).filter(function (r) { return r && r.model === name; })[0] || null; }
   function verdictWord(v) { return v === 'first better' ? 'this forecast' : v === 'second better' ? 'theirs' : v === 'no clear difference' ? 'level' : null; }
   // NBM and HRRR do not exist on the rows of the main table, so each gets its own line, scored on the rows where it does exist.
-  function headToHead(sb) {
+  function headToHead(sb, loc) {
     var rows = [], IN = 25.4;
     function n(v) { return isNum(v) ? v.toLocaleString('en-US') + ' forecasts' : null; }
     function leadWords(l) { return Array.isArray(l) && l.length ? (l.length === 1 ? 'lead day ' + l[0] + ' only' : 'lead days ' + l[0] + ' to ' + l[l.length - 1]) : null; }
     var fair = get(sb, 'nbm_text.runs.fair');
     if (fair) {
-      var nb = byModel(fair.table, 'nbm_fair_pctl'), where = ['Lost-Wood Divide only', n(fair.n)].filter(Boolean).join('; ');
+      // the built-in station name is Sun Valley's: another mountain names its own (nbm_text.station_name) or gets neutral words
+      var nbmSt = str(get(sb, 'nbm_text.station_name')) || (loc.builtin ? BUILTIN.nbmStation : null);
+      var nb = byModel(fair.table, 'nbm_fair_pctl'), where = [nbmSt ? nbmSt + ' only' : 'one station only', n(fair.n)].filter(Boolean).join('; ');
       [['ours', 'NBM ranges at one station', 'ours_crps_minus_nbm_pctl_crps'],
-       ['ours_geo_loso', 'Same, that gauge withheld from our training (the Baldy case)', 'ours_geo_loso_crps_minus_nbm_pctl_crps']].forEach(function (x) {
+       ['ours_geo_loso', 'Same, that gauge withheld from our training (the ' + loc.short + ' case)', 'ours_geo_loso_crps_minus_nbm_pctl_crps']].forEach(function (x) {
         var o = byModel(fair.table, x[0]);
         if (o && nb && isNum(o.crps_in) && isNum(nb.crps_in)) rows.push({ name: x[1], where: 'Whole range; ' + where, ours: o.crps_in, theirs: nb.crps_in, v: [get(fair, 'diffs.' + x[2] + '.verdict')] });
       });
@@ -1058,7 +1153,7 @@
       scrollTable('Against NBM and HRRR', t),
       about.length ? h('details', { class: 'numbers' }, h('summary', { text: 'How these comparisons were made' }), about.map(function (x) { return h('p', { class: 'fine', text: x }); })) : null];
   }
-  function leadCharts(sb) {
+  function leadCharts(sb, loc) {
     var out = [], imgs = Array.isArray(sb.images) ? sb.images : [];
     function capOf(re) { var m = imgs.filter(function (im) { return im && re.test(String(im.src)); })[0]; return m && typeof m.caption === 'string' ? m.caption : null; }
     var bl = Array.isArray(sb.by_lead) ? sb.by_lead : [];
@@ -1071,7 +1166,7 @@
       var nst = get(sb, 'period_detail.stations.length');
       out.push(lineChart(s1, { title: 'How big is the miss, by days ahead?', xLabel: 'Days ahead', xWord: 'day', xHead: 'Days ahead', yLabel: 'Average miss (in of water)',
         label: 'Average miss of the whole range by days ahead.',
-        rest: 'Average miss of the whole range (CRPS), inches of water in 24 h' + (isNum(nst) ? ', at ' + nst + ' SNOTEL stations' : '') + '. Lower is better. The scale does not start at zero.',
+        rest: 'Average miss of the whole range (CRPS), inches of water in 24 h' + (isNum(nst) ? ', at ' + nst + ' ' + loc.stationWord + ' stations' : '') + '. Lower is better. The scale does not start at zero.',
         tableCaption: 'Average miss of the whole range (CRPS), inches of water' }));
     }
     var nbl = get(sb, 'nbm_text.runs.fair.by_lead');
@@ -1083,7 +1178,7 @@
       var nf = get(sb, 'nbm_text.runs.fair.n');
       if (s2[0].pts.length > 1) out.push(lineChart(s2, { title: 'Against NBM, by days ahead', xLabel: 'Days ahead', xWord: 'day', xHead: 'Days ahead', yLabel: 'Average miss (in of water)',
         label: 'Average miss by days ahead at the one station where NBM publishes ranges.',
-        rest: (capOf(/nbm/i) || 'At Lost-Wood Divide, the one station where NBM publishes ranges.') + (isNum(nf) ? ' ' + nf.toLocaleString('en-US') + ' forecasts.' : '') + ' Same measure as the figure before; for a single number it is the plain miss. The scale does not start at zero.',
+        rest: (capOf(/nbm/i) || (str(get(sb, 'nbm_text.station_name')) || (loc.builtin ? BUILTIN.nbmStation : null) ? 'At ' + (str(get(sb, 'nbm_text.station_name')) || BUILTIN.nbmStation) + ', the one station where NBM publishes ranges.' : 'At the one station used for the NBM range comparison.')) + (isNum(nf) ? ' ' + nf.toLocaleString('en-US') + ' forecasts.' : '') + ' Same measure as the figure before; for a single number it is the plain miss. The scale does not start at zero.',
         tableCaption: 'Average miss (CRPS; plain miss for the single number), inches of water' }));
     }
     return out;
@@ -1125,7 +1220,10 @@
         (wet.length ? '; on the ' + wet.length.toLocaleString('en-US') + ' with at least ' + wetMin + ' in forecast or measured, ' + wetHit.toLocaleString('en-US') + ' (' + fmtPct(wetHit / wet.length) + ')' : '') + '. ' +
         (iss === rows.length ? 'All issued forecasts.' : iss + ' issued; the rest are hindcast forecasts by a model that never saw this winter.'));
     }
-    count(stake, 'obs_snow_in', 'ours_snow_in', 'Snow on the stake board', 1);
+    // what the snow rows were measured with: the stake board unless the file names another instrument (night.truth {board, short, table})
+    var tr = n.truth && typeof n.truth === 'object' ? n.truth : {};
+    var trBoard = str(tr.board) || 'the stake board', trShort = str(tr.short) || 'Stake', trTable = str(tr.table) || 'First-chair nights on the stake';
+    count(stake, 'obs_snow_in', 'ours_snow_in', 'Snow on ' + trBoard, 1);
     count(gauge, 'obs_in', 'ours', 'Water at the gauges', 0.1);
     if (stake.length || gauge.length) sentences.push('A dry night inside a 0-to-x range counts as a hit. Each night appears once per lead day, so the forecasts are not independent. Averages over a few weeks: a guide, not a verdict.');
     if (sentences.length) out.push(h('ul', { class: 'notes live-sum' }, sentences.map(function (x) { return h('li', { text: x }); })));
@@ -1138,16 +1236,16 @@
       // Which forecast is scored: the rows say it themselves ("forecast at the stake's elevation (8,900 ft)"). A raw point id is never printed.
       var pt0 = typeof shown[0].point === 'string' ? shown[0].point : null;
       var stakeWhat = pt0 && shown.every(function (r) { return r.point === pt0; }) ? 'our ' + pt0 : 'our forecast for the mountain';
-      var head = ['First chair on'].concat(mixed ? ['Kind'] : [], ['Stake', 'Ours', 'Our range']);
+      var head = ['First chair on'].concat(mixed ? ['Kind'] : [], [trShort, 'Ours', 'Our range']);
       var t = table(head, shown.map(function (r) {
         var ok = inside(r.obs_snow_in, r.ours_snow_in), q = r.ours_snow_in;
         return { cells: [fmtDay(r.ski_date, { weekday: 'short', month: 'short', day: 'numeric' })].concat(mixed ? [isIssued(r) ? 'issued' : 'hindcast'] : [], [
           h('strong', { text: fmtSnow(r.obs_snow_in) }), fmtSnow(q.p50),
           h('span', { class: ok === null ? '' : ok ? 'in' : 'out' }, fmtRange(q.p10, q.p90, fmtSnow).replace(' to ', '\u2013') + ' ',
             ok === null ? null : [mark(ok), h('span', { class: 'vh', text: ok ? 'held' : 'missed' })])]) };
-      }), 'Inches of new snow on the stake board over the night, against ' + stakeWhat + ', forecast ' + lead0 + ' day' + (lead0 > 1 ? 's' : '') + ' ahead' +
+      }), 'Inches of new snow on ' + trBoard + ' over the night, against ' + stakeWhat + ', forecast ' + lead0 + ' day' + (lead0 > 1 ? 's' : '') + ' ahead' +
         (mixed ? '' : shown.every(isIssued) ? '' : ' (all rows hindcast)') + '. Check = inside our range; cross = outside. Newest first' + (pool.length > shown.length ? '; latest ' + shown.length + ' of ' + pool.length + ' shown.' : '.'));
-      out.push(scrollTable('First-chair nights on the stake', t));
+      out.push(scrollTable(trTable, t));
     }
     return out;
   }
@@ -1157,7 +1255,15 @@
     if (sb) {
       var v = sb.verdict;
       top.push(h('h3', { text: 'Test on past winters' }));
-      if (v && v.summary) top.push(h('p', { class: 'summary', text: v.summary }));
+      /* The lead of this section is one sentence. verdict.headline (optional) is that sentence and the long summary
+         folds away under it; a mountain other than Sun Valley whose summary runs long shows its first sentence the
+         same way. Sun Valley's own summary is printed whole, as before. */
+      if (v && str(v.summary)) {
+        var lead = str(v.headline), full = v.summary, cut = full.search(/[.!?](\s|$)/);
+        if (!lead && !loc.builtin && full.length > 280 && cut > 0 && cut < full.length - 2) lead = full.slice(0, cut + 1);
+        if (lead && lead !== full) top.push(h('p', { class: 'summary', text: lead }), h('details', { class: 'numbers' }, h('summary', { text: 'The full verdict' }), h('p', { class: 'fine', text: full })));
+        else top.push(h('p', { class: 'summary', text: full }));
+      } else if (v && str(v.headline)) top.push(h('p', { class: 'summary', text: v.headline }));
       var nRows = isNum(sb.n) ? sb.n : sb.n_rows, per = typeof sb.period === 'string' ? sb.period : '';
       var bits = [per,
         isNum(nRows) && per.indexOf(nRows.toLocaleString('en-US')) < 0 ? nRows.toLocaleString('en-US') + ' ' + (typeof sb.n_meaning === 'string' && sb.n_meaning ? sb.n_meaning : 'forecasts') : null,
@@ -1181,7 +1287,7 @@
         top.push(h('p', { class: 'fine', text: ['Bold and underlined = best in column. An average miss is in inches of water in 24 h: lower is better.']
           .concat(plain.map(function (pc) { return pc.note; }).filter(Boolean)).join(' ') }));
       } else top.push(na('Score table not available yet.'));
-      var h2h = headToHead(sb);
+      var h2h = headToHead(sb, loc);
       if (h2h) top.push(h2h);
       top.push(h('p', { class: 'jump' }, h('a', { href: '#scoreboard', text: 'Every check with its numbers, the charts and recent days' }), ' are further down, under \u201cScoreboard in detail\u201d.'));
 
@@ -1203,7 +1309,7 @@
       if (sb.coverage80 && (Array.isArray(sb.coverage80.items) || Array.isArray(sb.coverage80.by_lead))) side.push(coverageChart(sb.coverage80));
       if (sb.pit && Array.isArray(sb.pit.bins) && sb.pit.bins.length) side.push(pitChart(sb.pit, get(sb, 'pit_hist_10_bins.raw')));
       if (side.length) charts.push(h('div', { class: 'chart-col' }, side));
-      var lc = leadCharts(sb);
+      var lc = leadCharts(sb, loc);
       if (charts.length || lc.length) out.push(h('h3', { text: 'Charts' }));
       if (charts.length) out.push(h('div', { class: 'charts' }, charts));
       else out.push(na('Reliability and coverage charts not available yet.'));
@@ -1346,20 +1452,89 @@
       return null;
     }
   }
+  /* ---------- mountains ---------- */
+  var FILES = { forecast: 'forecast.json', obs: 'obs.json', scoreboard: 'scoreboard.json', scoreboard_live: 'scoreboard_live.json' };
+  function okPath(p) {               // a relative path inside the site, nothing else
+    return typeof p === 'string' && /^[A-Za-z0-9_\-./]{1,120}$/.test(p) && p.indexOf('..') < 0 && p.charAt(0) !== '/' ? p : null;
+  }
+  function readSites(j, sample) {    // ready mountains, each id once; in a sample set only those that list it; one default
+    var seen = {}, list = (j && Array.isArray(j.sites) ? j.sites : []).filter(function (x) {
+      if (!x || typeof x !== 'object' || typeof x.id !== 'string' || !/^[a-z0-9_]{1,32}$/.test(x.id) || seen[x.id]) return false;
+      if (x.ready !== true || !x.files || !okPath(x.files.forecast)) return false;
+      if (sample && Array.isArray(x.sample_sets) && x.sample_sets.indexOf(sample) < 0) return false;
+      seen[x.id] = 1;
+      return true;
+    });
+    var d = list.filter(function (x) { return x.default === true; })[0] || list.filter(function (x) { return j && x.id === j.default; })[0] || list[0];
+    return list.map(function (x) { return { id: x.id, entry: x, isDefault: x === d }; });
+  }
+  function renderTabs(sites, site, sample) {      // plain links: this page loads again for the other mountain
+    var nav = $('mtn-tabs');
+    if (!nav) {
+      var hd = document.querySelector('.jd-header');
+      if (!hd || !hd.parentNode) return;
+      nav = h('nav', { id: 'mtn-tabs', class: 'mtn-tabs', 'aria-label': 'Mountain' });
+      hd.parentNode.insertBefore(nav, hd);
+    }
+    nav.textContent = '';
+    nav.hidden = sites.length < 2;
+    if (nav.hidden) return;
+    sites.forEach(function (x) {
+      nav.appendChild(h('a', { class: 'mtn-tab', href: 'details.html' + query(x, sample), 'aria-current': x === site ? 'page' : null,
+        on: { keydown: function (ev) {
+          var i = sites.indexOf(x), j = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : ev.key === 'Home' ? 0 : ev.key === 'End' ? sites.length - 1 : -1;
+          var tabs = nav.querySelectorAll('.mtn-tab');
+          if (j >= 0 && j < tabs.length && j !== i) { ev.preventDefault(); tabs[j].focus(); }
+        } } },
+        h('b', { text: str(x.entry.name) || x.id }), str(x.entry.region) ? h('span', { text: x.entry.region }) : null));
+    });
+  }
+  function query(site, sample) {
+    var q = [];
+    if (sample) q.push('sample=' + sample);
+    if (site && !site.isDefault) q.push('m=' + site.id);
+    return q.length ? '?' + q.join('&') : '';
+  }
   function boot() {
     var q = new URLSearchParams(window.location.search);
-    var loc = LOCATIONS.filter(function (l) { return l.id === q.get('loc'); })[0] || LOCATIONS[0];
-    renderLocation(loc);
     // ?sample=1 reads sample/, ?sample=<name> reads sample/<name>/ (the sets tools/make_sample.py writes)
-    var sm = q.get('sample'), forceSample = typeof sm === 'string' && /^[a-z0-9-]{1,24}$/.test(sm);
-    var sampleDir = forceSample && sm !== '1' ? loc.sampleDir + '/' + sm : loc.sampleDir;
-    if (forceSample) Array.prototype.forEach.call(document.querySelectorAll('a[href^="index.html"]'), function (a) { a.setAttribute('href', a.getAttribute('href').replace('index.html', 'index.html?sample=' + sm)); });
-
-    (forceSample ? Promise.resolve(null) : getJSON(loc.dataDir + '/forecast.json')).then(function (fc) {
-      if (fc) return { dir: loc.dataDir, fc: fc, sample: false };
-      return getJSON(sampleDir + '/forecast.json').then(function (sfc) { return { dir: sampleDir, fc: sfc, sample: !!sfc }; });
+    var sm = q.get('sample'), forceSample = typeof sm === 'string' && /^[a-z0-9-]{1,24}$/.test(sm), sample = forceSample ? sm : null;
+    getJSON((forceSample ? BUILTIN.sampleDir : BUILTIN.dataDir) + '/sites.json').then(function (j) {
+      var sites = readSites(j, sample), asked = q.get('m');
+      var site = sites.filter(function (x) { return x.id === asked; })[0] || sites.filter(function (x) { return x.isDefault; })[0] || null;
+      var QS = query(site, sample);
+      if (asked !== null && (!site || site.id !== asked || site.isDefault) && window.history && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + QS + window.location.hash);
+      Array.prototype.forEach.call(document.querySelectorAll('a[href^="index.html"]'), function (a) { a.setAttribute('href', 'index.html' + QS); });
+      renderTabs(sites, site, sample);
+      var loc = mtnProfile(site ? site.entry : null, null);
+      renderLocation(loc);
+      run(site, loc, sample);
+    });
+  }
+  /* Where the mountain's files are: its own paths from sites.json (a named sample set is a folder beside them); only
+     the built-in mountain (Sun Valley) falls back to the un-prefixed files, and a page with no data at all falls back to the sample. */
+  function run(site, loc, sample) {
+    function pathsIn(live) {
+      var out = {}, legacyDir = live ? loc.dataDir : (sample && sample !== '1' ? loc.sampleDir + '/' + sample : loc.sampleDir);
+      Object.keys(FILES).forEach(function (k) {
+        var own = site && (live === !sample) ? okPath(site.entry.files[k]) : null;
+        if (own && sample && sample !== '1') own = own.replace(/[^/]*$/, '') + sample + '/' + FILES[k];
+        var legacy = !site || site.id === BUILTIN.id ? legacyDir + '/' + FILES[k] : null;   // the un-prefixed files are Sun Valley's: never another mountain's fallback
+        out[k] = own ? [own, legacy !== own ? legacy : null] : [legacy, null];
+      });
+      out.clock = [!live && out.forecast[0] ? out.forecast[0].replace(/[^/]*$/, '') + 'clock.json' : null, null];
+      return out;
+    }
+    function get2(pair) {
+      if (!pair[0]) return Promise.resolve(null);
+      return getJSON(pair[0]).then(function (x) { return x !== null || !pair[1] ? x : getJSON(pair[1]); });
+    }
+    var liveP = pathsIn(true), sampP = pathsIn(false);
+    (sample ? Promise.resolve(null) : get2(liveP.forecast)).then(function (fc) {
+      if (fc) return { p: liveP, fc: fc, sample: false };
+      return get2(sampP.forecast).then(function (sfc) { return { p: sampP, fc: sfc, sample: !!sfc }; });
     }).then(function (r) {
-      return Promise.all([getJSON(r.dir + '/obs.json'), getJSON(r.dir + '/scoreboard.json'), getJSON(r.dir + '/scoreboard_live.json'), r.sample ? getJSON(r.dir + '/clock.json') : null]).then(function (x) {
+      return Promise.all([get2(r.p.obs), get2(r.p.scoreboard), get2(r.p.scoreboard_live), r.sample ? get2(r.p.clock) : null]).then(function (x) {
         r.obs = x[0]; r.sb = x[1]; r.live = x[2];
         var t = x[3] && parseDate(x[3].now_utc);
         if (t) CLOCK = t.getTime();
@@ -1370,12 +1545,15 @@
       document.body.classList.toggle('is-sample', r.sample);
       var fc = r.fc;
       if (fc && typeof fc === 'object') {
+        loc = mtnProfile(site ? site.entry : null, fc);
+        renderLocation(loc);
+        guard('credit', function () { renderStatic(loc, fc); });
         guard('issued', function () { renderIssued(fc, loc); });
         // The best-day ranking moved to the main page, and its lead days now count ski days, so no day is
         // marked "best" in the 24 h table here.
         guard('snow-body', function () { renderSnow(fc, loc, null); });
         guard('bc-body', function () { renderBackcountry(fc, loc); });
-        guard('an-body', function () { renderAnalogs(fc); });
+        guard('an-body', function () { renderAnalogs(fc, loc); });
         guard('mo-body', function () { renderModels(fc, loc); });
         guard('li-body', function () { renderLimits(fc); });
         guard('credit-nws', function () {
@@ -1385,6 +1563,7 @@
       } else {
         $('issued').textContent = 'No forecast has been published yet.';
         ['snow-body', 'bc-body', 'an-body', 'mo-body', 'li-body'].forEach(function (id) { fill(id, na()); });
+        guard('credit', function () { renderStatic(loc, null); });
       }
       REL = r.fc && r.fc.windows && r.fc.windows.reliability ? r.fc.windows.reliability : null;
       guard('now-body', function () { renderNow(r.obs, loc); });

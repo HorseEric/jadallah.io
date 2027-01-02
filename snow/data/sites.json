@@ -1,0 +1,84 @@
+{
+ "generated_utc": "2027-01-02T07:13Z",
+ "default": "sun_valley",
+ "note": "One entry per mountain, in tab order. Paths are relative to the page. The un-prefixed files data/forecast.json, data/obs.json, data/scoreboard.json, data/scoreboard_live.json and img/stake.jpg are copies of the default mountain's files, kept only until the page reads this file (temporary).",
+ "sites": [
+  {
+   "id": "sun_valley",
+   "name": "Sun Valley",
+   "mountain": "Bald Mountain",
+   "short": "Baldy",
+   "region": "Idaho",
+   "default": true,
+   "timezone": "America/Boise",
+   "first_chair_hour": 9,
+   "first_chair": "9 am",
+   "night_start_hour": 16,
+   "lifts_close_hour": 16,
+   "has_stake": true,
+   "has_backcountry": true,
+   "has_nws": true,
+   "has_nbm": true,
+   "data": "data/sun_valley/",
+   "img": "img/sun_valley/",
+   "files": {
+    "forecast": "data/sun_valley/forecast.json",
+    "obs": "data/sun_valley/obs.json",
+    "scoreboard": "data/sun_valley/scoreboard.json",
+    "scoreboard_live": "data/sun_valley/scoreboard_live.json",
+    "stake": "img/sun_valley/stake.jpg"
+   },
+   "status_link": {
+    "text": "Sun Valley lift and trail status",
+    "url": "https://www.sunvalley.com/the-mountain/mountain-report"
+   },
+   "ready": true,
+   "map": {
+    "meta": "data/sun_valley/map.json",
+    "relief": "img/sun_valley/relief.webp",
+    "grid": "img/sun_valley/grid.png",
+    "grid_bin": "img/sun_valley/grid.bin",
+    "depth": "data/sun_valley/snowdepth.json"
+   }
+  },
+  {
+   "id": "mammoth",
+   "name": "Mammoth",
+   "mountain": "Mammoth Mountain",
+   "short": "Mammoth",
+   "region": "California",
+   "place": "Mammoth Lakes, California",
+   "default": false,
+   "timezone": "America/Los_Angeles",
+   "first_chair_hour": 8.5,
+   "first_chair": "8:30 am",
+   "night_start_hour": 16,
+   "lifts_close_hour": 16,
+   "has_stake": false,
+   "has_backcountry": true,
+   "has_nws": true,
+   "has_nbm": true,
+   "data": "data/mammoth/",
+   "img": "img/mammoth/",
+   "files": {
+    "forecast": "data/mammoth/forecast.json",
+    "obs": "data/mammoth/obs.json",
+    "scoreboard": "data/mammoth/scoreboard.json",
+    "scoreboard_live": "data/mammoth/scoreboard_live.json",
+    "stake": null
+   },
+   "status_link": {
+    "text": "Mammoth Mountain lift and trail status",
+    "url": "https://www.mammothmountain.com/on-the-mountain"
+   },
+   "ready": true,
+   "map": {
+    "meta": "data/mammoth/map.json",
+    "relief": "img/mammoth/relief.webp",
+    "grid": "img/mammoth/grid.png",
+    "grid_bin": "img/mammoth/grid.bin",
+    "depth": "data/mammoth/snowdepth.json"
+   }
+  }
+ ]
+}

@@ -1,0 +1,327 @@
+{
+ "generated_utc": "2027-01-02T07:13Z",
+ "mountain": "mammoth",
+ "stake": null,
+ "sesame": {
+  "name": "Sesame snow study plot",
+  "short": "Patrol study plot",
+  "elev_ft": 9014,
+  "time_utc": "2027-01-02T05:00Z",
+  "new_snow_in": 15.0,
+  "new_snow_since_utc": "2027-01-01T13:15Z",
+  "depth_in": 92.9,
+  "temp_f": 22.8,
+  "credit": "Mammoth Mountain / Western Weather Group",
+  "link": "https://mammothmountain.westernweathergroup.com/",
+  "note": "New snow is what lies on the study plot's snow board since it was last zeroed: about 5:15 am every morning, or whenever the patrol clears it (the time given is the later of the two). Snow settles on the board, so it reads a little less than what fell. Hourly values; depth without one-hour spikes."
+ },
+ "summit": {
+  "name": "Summit",
+  "short": "Summit",
+  "elev_ft": 11053,
+  "time_utc": "2027-01-02T07:00Z",
+  "wind_mph": {
+   "speed": 30,
+   "gust": 43,
+   "dir_deg": 226,
+   "dir": "SW"
+  },
+  "temp_f": 15.6,
+  "credit": "Mammoth Mountain / Western Weather Group",
+  "link": "https://mammothmountain.westernweathergroup.com/",
+  "note": "Hourly values from the resort's summit station: the hour's wind speed and its highest gust."
+ },
+ "patrol": {
+  "name": "Ski patrol storm log",
+  "short": "Patrol log",
+  "elev_ft": 9014,
+  "credit": "Mammoth Mountain Ski Patrol",
+  "link": null,
+  "note": "One hand measurement a morning at the Sesame study plot, written up on days the patrol makes an entry (mostly snow days). The date is the entry's.",
+  "date": "2026-12-31",
+  "snow_24h_in": 8.0,
+  "density_pct": 29.0
+ },
+ "cues": {
+  "name": "CUES snow study site",
+  "short": "CUES research site",
+  "elev_ft": 9633,
+  "credit": "UCSB / CRREL CUES",
+  "link": "https://snow.ucsb.edu/",
+  "note": "Laser snow depth at a wind-affected research site at McCoy Station height. The feed can stall for days (it stopped on 30 December 2026). Last reading 3 days ago.",
+  "time_utc": "2026-12-30T18:30Z",
+  "depth_in": 52.1,
+  "depth_change_24h_in": 11.3
+ },
+ "stations": [
+  {
+   "pid": "mhp",
+   "name": "Mammoth Pass",
+   "elev_ft": 9300,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 2.3,
+   "water_72h_in": 7.6,
+   "depth_change_24h_in": null,
+   "depth_change_72h_in": null,
+   "depth_in": null,
+   "temp_f": 22,
+   "network": "cdec"
+  },
+  {
+   "pid": "dpo",
+   "name": "Devils Postpile",
+   "elev_ft": 7569,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 1.1,
+   "water_72h_in": 6.7,
+   "depth_change_24h_in": 14,
+   "depth_change_72h_in": 32,
+   "depth_in": 66,
+   "temp_f": 28,
+   "network": "cdec"
+  },
+  {
+   "pid": "grm",
+   "name": "Green Mountain",
+   "elev_ft": 7900,
+   "time_utc": "2027-01-02T05:00Z",
+   "water_24h_in": 2.0,
+   "water_72h_in": 7.7,
+   "depth_change_24h_in": 10,
+   "depth_change_72h_in": 22,
+   "depth_in": 67,
+   "temp_f": 27,
+   "network": "cdec"
+  },
+  {
+   "pid": "grv",
+   "name": "Graveyard Meadow",
+   "elev_ft": 6900,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 1.3,
+   "water_72h_in": 5.5,
+   "depth_change_24h_in": 8,
+   "depth_change_72h_in": 13,
+   "depth_in": 47,
+   "temp_f": 32,
+   "network": "cdec"
+  },
+  {
+   "pid": "rck",
+   "name": "Rock Creek Lakes",
+   "elev_ft": 9575,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 1.8,
+   "water_72h_in": 5.4,
+   "depth_change_24h_in": 10,
+   "depth_change_72h_in": 39,
+   "depth_in": 58,
+   "temp_f": 21,
+   "network": "cdec"
+  },
+  {
+   "pid": "dan",
+   "name": "Dana Meadows",
+   "elev_ft": 9760,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 1.6,
+   "water_72h_in": 5.2,
+   "depth_change_24h_in": 12,
+   "depth_change_72h_in": 36,
+   "depth_in": 85,
+   "temp_f": 19,
+   "network": "cdec"
+  },
+  {
+   "pid": "ksp",
+   "name": "Kaiser Point",
+   "elev_ft": 9200,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 3.0,
+   "water_72h_in": 8.3,
+   "depth_change_24h_in": null,
+   "depth_change_72h_in": null,
+   "depth_in": null,
+   "temp_f": 24,
+   "network": "cdec"
+  },
+  {
+   "pid": "tum",
+   "name": "Tuolumne Meadows",
+   "elev_ft": 8500,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 1.2,
+   "water_72h_in": 5.0,
+   "depth_change_24h_in": 9,
+   "depth_change_72h_in": 30,
+   "depth_in": 71,
+   "temp_f": 23,
+   "network": "cdec"
+  },
+  {
+   "pid": "tny",
+   "name": "Tenaya Lake",
+   "elev_ft": 8070,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 0.5,
+   "water_72h_in": 4.1,
+   "depth_change_24h_in": 8,
+   "depth_change_72h_in": 28,
+   "depth_in": 82,
+   "temp_f": 25,
+   "network": "cdec"
+  },
+  {
+   "pid": "chm",
+   "name": "Chilkoot Meadow",
+   "elev_ft": 7120,
+   "time_utc": "2027-01-02T07:00Z",
+   "water_24h_in": 2.2,
+   "water_72h_in": 10.0,
+   "depth_change_24h_in": 8,
+   "depth_change_72h_in": 12,
+   "depth_in": 54,
+   "temp_f": 30,
+   "network": "cdec"
+  },
+  {
+   "pid": "hnt",
+   "name": "Huntington Lake",
+   "elev_ft": 7000,
+   "time_utc": "2027-01-01T13:00Z",
+   "water_24h_in": 1.2,
+   "water_72h_in": 4.0,
+   "depth_change_24h_in": 8,
+   "depth_change_72h_in": 7,
+   "depth_in": 42,
+   "temp_f": 32,
+   "network": "cdec"
+  },
+  {
+   "pid": "psr",
+   "name": "Poison Ridge",
+   "elev_ft": 6900,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 1.9,
+   "water_72h_in": 6.0,
+   "depth_change_24h_in": null,
+   "depth_change_72h_in": null,
+   "depth_in": null,
+   "temp_f": 31,
+   "network": "cdec"
+  },
+  {
+   "pid": "846",
+   "name": "Virginia Lakes Ridge",
+   "elev_ft": 9400,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 1.3,
+   "water_72h_in": 5.5,
+   "depth_change_24h_in": 7,
+   "depth_change_72h_in": 35,
+   "depth_in": 61,
+   "temp_f": 20,
+   "network": "nrcs"
+  },
+  {
+   "pid": "tmr",
+   "name": "Tamarack Summit",
+   "elev_ft": 7550,
+   "time_utc": "2027-01-02T06:00Z",
+   "water_24h_in": 2.5,
+   "water_72h_in": 7.3,
+   "depth_change_24h_in": null,
+   "depth_change_72h_in": null,
+   "depth_in": null,
+   "temp_f": 29,
+   "network": "cdec"
+  }
+ ],
+ "stations_label": "CDEC and SNOTEL",
+ "stations_credits": [
+  {
+   "text": "California Department of Water Resources, California Data Exchange Center (provisional data)",
+   "url": "https://cdec.water.ca.gov/"
+  },
+  {
+   "text": "USDA NRCS National Water and Climate Center (SNOTEL)",
+   "url": "https://www.nrcs.usda.gov/wps/portal/wcc/home/"
+  }
+ ],
+ "webcams": [
+  {
+   "name": "Main Lodge",
+   "elev_ft": 8909,
+   "provider": "youtube",
+   "video_id": "Q1mIJCvtx-8"
+  },
+  {
+   "name": "McCoy Station",
+   "elev_ft": 9630,
+   "provider": "youtube",
+   "video_id": "jFK8bVYad0M"
+  }
+ ],
+ "links": {
+  "webcams": {
+   "text": "Mammoth Mountain webcams",
+   "url": "https://www.mammothmountain.com/on-the-mountain/mammoth-webcam"
+  },
+  "snow_report": {
+   "text": "Mammoth Mountain snow report",
+   "url": "https://www.mammothmountain.com/on-the-mountain/snow-and-weather-report"
+  }
+ },
+ "measured": {
+  "name": "Sesame snow study plot",
+  "elev_ft": 9014,
+  "where_words": "at the patrol study plot",
+  "credit": "Mammoth Mountain / Western Weather Group",
+  "link": "https://mammothmountain.westernweathergroup.com/",
+  "since_4pm": {
+   "snow_in": null,
+   "since_utc": "2027-01-02T00:00Z",
+   "as_of_utc": "2027-01-02T05:00Z",
+   "label": "since Fri 4 pm PST",
+   "hours": 5.0,
+   "clearings": 0,
+   "usable": false,
+   "reading_age_h": 2.2,
+   "board_in": 1.7,
+   "current": false,
+   "current_note": "current = the reading is at most 6 h old and belongs to the night / ski day that is running now. When false, this is an old measurement: do not show it as today's.",
+   "note": "New snow on the patrol's snow board since 4 pm: the gains between zeroings (about 5:15 am, and any clearing seen in the hourly values). Settling makes it read lower than what fell. Not given: readings are missing, or the board already held more at the start than it gained."
+  },
+  "last_night": {
+   "ski_date": "2027-01-01",
+   "window": "Thu 4 pm to Fri 8:30 am PST",
+   "start_utc": "2027-01-01T00:00Z",
+   "end_utc": "2027-01-01T16:30Z",
+   "snow_in": null,
+   "usable": false,
+   "clearings": 1,
+   "current": false,
+   "newest_ended_ski_date": "2027-01-01",
+   "board_in": 15.0,
+   "note": "The board already held 10 in at the start, more than it gained before it was next zeroed: settling of that older snow can hide new snow, so this window is not given as a measurement. Snow settles on the board, so it reads a little low."
+  },
+  "last_day": {
+   "ski_date": "2027-01-01",
+   "window": "Fri 8:30 am to 4 pm PST",
+   "start_utc": "2027-01-01T16:30Z",
+   "end_utc": "2027-01-02T00:00Z",
+   "snow_in": 7.0,
+   "usable": true,
+   "clearings": 0,
+   "current": true,
+   "newest_ended_ski_date": "2027-01-01",
+   "board_in": 7.0,
+   "note": "Lift-hours totals read low when the night's snow is settling on the board."
+  }
+ },
+ "silent": [],
+ "attribution": "Snow pillows and gauges: California Data Exchange Center (CA Dept of Water Resources and cooperators: US Bureau of Reclamation, National Park Service), provisional data; Virginia Lakes Ridge: USDA NRCS National Water and Climate Center (SNOTEL). CUES snow study site on Mammoth Mountain: UC Santa Barbara and US Army CRREL (Level 2: Chasteen 2025, doi 10.5281/zenodo.17179962; site doi 10.21424/R4159Q). 24 h new snow and hand-weighed water: Mammoth Mountain Ski Patrol storm summaries (published sheet).",
+ "notes": {
+  "cues": "The CUES feed has not sent a reading for 2.5 days (newest 2026-12-30T18:30Z)."
+ }
+}
