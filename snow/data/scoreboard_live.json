@@ -1,8 +1,8 @@
 {
- "generated_utc": "2027-01-01T16:55Z",
+ "generated_utc": "2027-01-02T07:19Z",
  "night": {
   "window": "night",
-  "example_label": "Thu 4 pm to Fri 9 am MST",
+  "example_label": "Fri 4 pm to Sat 9 am MST",
   "stations": [
    {
     "pid": "601",
@@ -4927,99 +4927,37 @@
     "gefs_in": 0.02,
     "name": "Dollarhide Summit",
     "kind": "held-out hindcast"
-   },
-   {
-    "ski_date": "2026-11-17",
-    "init_date": "2026-11-17",
-    "lead_day": 1,
-    "pid": "601",
-    "obs_in": 0.5,
-    "ours": {
-     "p10": 0.07,
-     "p50": 0.43,
-     "p90": 0.7
-    },
-    "gefs_in": 0.39,
-    "name": "Lost-Wood Divide",
-    "kind": "held-out hindcast"
-   },
-   {
-    "ski_date": "2026-11-17",
-    "init_date": "2026-11-17",
-    "lead_day": 1,
-    "pid": "450",
-    "obs_in": 0.2,
-    "ours": {
-     "p10": 0.05,
-     "p50": 0.39,
-     "p90": 0.51
-    },
-    "gefs_in": 0.31,
-    "name": "Dollarhide Summit",
-    "kind": "held-out hindcast"
-   },
-   {
-    "ski_date": "2026-11-17",
-    "init_date": "2026-11-16",
-    "lead_day": 2,
-    "pid": "601",
-    "obs_in": 0.5,
-    "ours": {
-     "p10": 0.06,
-     "p50": 0.38,
-     "p90": 0.57
-    },
-    "gefs_in": 0.37,
-    "name": "Lost-Wood Divide",
-    "kind": "held-out hindcast"
-   },
-   {
-    "ski_date": "2026-11-17",
-    "init_date": "2026-11-16",
-    "lead_day": 2,
-    "pid": "450",
-    "obs_in": 0.2,
-    "ours": {
-     "p10": 0.03,
-     "p50": 0.33,
-     "p90": 0.48
-    },
-    "gefs_in": 0.3,
-    "name": "Dollarhide Summit",
-    "kind": "held-out hindcast"
-   },
-   {
-    "ski_date": "2026-11-17",
-    "init_date": "2026-11-15",
-    "lead_day": 3,
-    "pid": "601",
-    "obs_in": 0.5,
-    "ours": {
-     "p10": 0.04,
-     "p50": 0.4,
-     "p90": 0.69
-    },
-    "gefs_in": 0.4,
-    "name": "Lost-Wood Divide",
-    "kind": "held-out hindcast"
-   },
-   {
-    "ski_date": "2026-11-17",
-    "init_date": "2026-11-15",
-    "lead_day": 3,
-    "pid": "450",
-    "obs_in": 0.2,
-    "ours": {
-     "p10": 0.02,
-     "p50": 0.33,
-     "p90": 0.51
-    },
-    "gefs_in": 0.3,
-    "name": "Dollarhide Summit",
-    "kind": "held-out hindcast"
    }
   ],
   "stake_rows": [
+   {
+    "ski_date": "2027-01-01",
+    "init_date": "2027-01-01",
+    "lead_day": 1,
+    "obs_snow_in": 0.0,
+    "ours_snow_in": {
+     "p10": 0.0,
+     "p50": 1.0,
+     "p90": 2.8
+    },
+    "point": "summit forecast",
+    "kind": "issued",
+    "issued_utc": "2027-01-01T12:27Z"
+   },
+   {
+    "ski_date": "2027-01-01",
+    "init_date": "2026-12-31",
+    "lead_day": 2,
+    "obs_snow_in": 0.0,
+    "ours_snow_in": {
+     "p10": 0.5,
+     "p50": 3.6,
+     "p90": 8.3
+    },
+    "point": "summit forecast",
+    "kind": "issued",
+    "issued_utc": "2026-12-31T23:02Z"
+   },
    {
     "ski_date": "2026-12-30",
     "init_date": "2026-12-30",
@@ -6349,16 +6287,16 @@
   ],
   "counts": {
    "issued": 0,
-   "held-out hindcast": 333,
-   "stake issued": 0,
+   "held-out hindcast": 327,
+   "stake issued": 2,
    "stake held-out hindcast": 102
   },
   "stake_point": "baldy_summit forecast (9,150 ft) against the snow stake board at 8,900 ft",
-  "note": "Night window = 4 pm the day before to 9 am, local time (for example Thu 4 pm to Fri 9 am MST). rows: inches of WATER at SNOTEL gauges; stake_rows: inches of SNOW on the stake board against the Baldy summit forecast. A lead-1 forecast is issued about 9 hours into its night. Gauge totals for a night carry a timing artefact (0.1 in gauges register too little at night and too much around midday), so judge the night forecast by the stake rows first. Held-out hindcast rows come from a model trained without the 2026-27 winter."
+  "note": "Night window = 4 pm the day before to 9 am, local time (for example Fri 4 pm to Sat 9 am MST). rows: inches of WATER at SNOTEL gauges; stake_rows: inches of SNOW on the stake board against the Baldy summit forecast. A lead-1 forecast is issued about 9 hours into its night. Gauge totals for a night carry a timing artefact (0.1 in gauges register too little at night and too much around midday), so judge the night forecast by the stake rows first. Held-out hindcast rows come from a model trained without the 2026-27 winter."
  },
  "rows_kind": "24 h ending 5 am MST (12 UTC) product",
  "skipped": {
-  "note": "Mornings in the last 14 days that are left out of the table: 17 station-mornings (7 not final or not in yet, 10 with a flagged gauge reading or no forecast). A morning is scored only when the gauge total is final and carries no flag, the same rule as the hindcast; mornings that are not final yet come in on a later run.",
+  "note": "Mornings in the last 14 days that are left out of the table: 14 station-mornings (4 not final or not in yet, 10 with a flagged gauge reading or no forecast). A morning is scored only when the gauge total is final and carries no flag, the same rule as the hindcast; mornings that are not final yet come in on a later run.",
   "window_days": 14,
   "items": [
    {
@@ -6402,27 +6340,6 @@
     "name": "Dollarhide Summit",
     "reason": "gauge flagged: the snow pillow gained at least 0.2 in more water than the gauge caught; also not final yet",
     "qc": "pillow>gauge;prelim"
-   },
-   {
-    "valid_date": "2026-12-30",
-    "pid": "601",
-    "name": "Lost-Wood Divide",
-    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
-    "qc": "prelim"
-   },
-   {
-    "valid_date": "2026-12-30",
-    "pid": "490",
-    "name": "Galena Summit",
-    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
-    "qc": "prelim"
-   },
-   {
-    "valid_date": "2026-12-30",
-    "pid": "450",
-    "name": "Dollarhide Summit",
-    "reason": "not final yet (the station's newest readings are still provisional and get revised)",
-    "qc": "prelim"
    },
    {
     "valid_date": "2026-12-27",
@@ -6482,7 +6399,7 @@
    }
   ]
  },
- "note": "0 rows are forecasts this pipeline issued and later verified; 333 rows are held-out hindcast forecasts for Nov-Dec 2026 (made by a model that was trained without the 2026-27 winter), shown until issued forecasts verify. Each row has a 'kind'. NBM exists only at Lost-Wood Divide. Raw GEFS is the 31-member mean.",
+ "note": "0 rows are forecasts this pipeline issued and later verified; 336 rows are held-out hindcast forecasts for Nov-Dec 2026 (made by a model that was trained without the 2026-27 winter), shown until issued forecasts verify. Each row has a 'kind'. NBM exists only at Lost-Wood Divide. Raw GEFS is the 31-member mean.",
  "stations": [
   {
    "pid": "601",
@@ -6505,9 +6422,153 @@
  "window_days": 45,
  "counts": {
   "issued": 0,
-  "held-out hindcast": 333
+  "held-out hindcast": 336
  },
  "rows": [
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-29",
+   "lead_day": 1,
+   "pid": "490",
+   "name": "Galena Summit",
+   "obs_in": 0.2,
+   "ours": {
+    "p10": 0.03,
+    "p50": 0.28,
+    "p90": 0.53
+   },
+   "nbm_in": null,
+   "gefs_in": 0.31,
+   "kind": "held-out hindcast"
+  },
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-29",
+   "lead_day": 1,
+   "pid": "450",
+   "name": "Dollarhide Summit",
+   "obs_in": 0.3,
+   "ours": {
+    "p10": 0.05,
+    "p50": 0.47,
+    "p90": 0.73
+   },
+   "nbm_in": null,
+   "gefs_in": 0.37,
+   "kind": "held-out hindcast"
+  },
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-29",
+   "lead_day": 1,
+   "pid": "601",
+   "name": "Lost-Wood Divide",
+   "obs_in": 0.3,
+   "ours": {
+    "p10": 0.0,
+    "p50": 0.32,
+    "p90": 0.52
+   },
+   "nbm_in": 0.16,
+   "gefs_in": 0.22,
+   "kind": "held-out hindcast"
+  },
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-28",
+   "lead_day": 2,
+   "pid": "490",
+   "name": "Galena Summit",
+   "obs_in": 0.2,
+   "ours": {
+    "p10": 0.0,
+    "p50": 0.15,
+    "p90": 0.3
+   },
+   "nbm_in": null,
+   "gefs_in": 0.16,
+   "kind": "held-out hindcast"
+  },
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-28",
+   "lead_day": 2,
+   "pid": "450",
+   "name": "Dollarhide Summit",
+   "obs_in": 0.3,
+   "ours": {
+    "p10": 0.0,
+    "p50": 0.19,
+    "p90": 0.39
+   },
+   "nbm_in": null,
+   "gefs_in": 0.19,
+   "kind": "held-out hindcast"
+  },
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-28",
+   "lead_day": 2,
+   "pid": "601",
+   "name": "Lost-Wood Divide",
+   "obs_in": 0.3,
+   "ours": {
+    "p10": 0.0,
+    "p50": 0.1,
+    "p90": 0.28
+   },
+   "nbm_in": 0.06,
+   "gefs_in": 0.09,
+   "kind": "held-out hindcast"
+  },
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-27",
+   "lead_day": 3,
+   "pid": "490",
+   "name": "Galena Summit",
+   "obs_in": 0.2,
+   "ours": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.21
+   },
+   "nbm_in": null,
+   "gefs_in": 0.07,
+   "kind": "held-out hindcast"
+  },
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-27",
+   "lead_day": 3,
+   "pid": "450",
+   "name": "Dollarhide Summit",
+   "obs_in": 0.3,
+   "ours": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.22
+   },
+   "nbm_in": null,
+   "gefs_in": 0.08,
+   "kind": "held-out hindcast"
+  },
+  {
+   "valid_date": "2026-12-30",
+   "init_date": "2026-12-27",
+   "lead_day": 3,
+   "pid": "601",
+   "name": "Lost-Wood Divide",
+   "obs_in": 0.3,
+   "ours": {
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.24
+   },
+   "nbm_in": 0.09,
+   "gefs_in": 0.05,
+   "kind": "held-out hindcast"
+  },
   {
    "valid_date": "2026-12-29",
    "init_date": "2026-12-28",
@@ -11739,102 +11800,7 @@
    "nbm_in": 0.22,
    "gefs_in": 0.44,
    "kind": "held-out hindcast"
-  },
-  {
-   "valid_date": "2026-11-17",
-   "init_date": "2026-11-16",
-   "lead_day": 1,
-   "pid": "450",
-   "name": "Dollarhide Summit",
-   "obs_in": 0.1,
-   "ours": {
-    "p10": 0.0,
-    "p50": 0.17,
-    "p90": 0.34
-   },
-   "nbm_in": null,
-   "gefs_in": 0.15,
-   "kind": "held-out hindcast"
-  },
-  {
-   "valid_date": "2026-11-17",
-   "init_date": "2026-11-16",
-   "lead_day": 1,
-   "pid": "601",
-   "name": "Lost-Wood Divide",
-   "obs_in": 0.4,
-   "ours": {
-    "p10": 0.0,
-    "p50": 0.19,
-    "p90": 0.4
-   },
-   "nbm_in": 0.21,
-   "gefs_in": 0.16,
-   "kind": "held-out hindcast"
-  },
-  {
-   "valid_date": "2026-11-17",
-   "init_date": "2026-11-15",
-   "lead_day": 2,
-   "pid": "450",
-   "name": "Dollarhide Summit",
-   "obs_in": 0.1,
-   "ours": {
-    "p10": 0.0,
-    "p50": 0.17,
-    "p90": 0.38
-   },
-   "nbm_in": null,
-   "gefs_in": 0.19,
-   "kind": "held-out hindcast"
-  },
-  {
-   "valid_date": "2026-11-17",
-   "init_date": "2026-11-15",
-   "lead_day": 2,
-   "pid": "601",
-   "name": "Lost-Wood Divide",
-   "obs_in": 0.4,
-   "ours": {
-    "p10": 0.0,
-    "p50": 0.19,
-    "p90": 0.5
-   },
-   "nbm_in": 0.24,
-   "gefs_in": 0.22,
-   "kind": "held-out hindcast"
-  },
-  {
-   "valid_date": "2026-11-17",
-   "init_date": "2026-11-14",
-   "lead_day": 3,
-   "pid": "450",
-   "name": "Dollarhide Summit",
-   "obs_in": 0.1,
-   "ours": {
-    "p10": 0.0,
-    "p50": 0.18,
-    "p90": 0.45
-   },
-   "nbm_in": null,
-   "gefs_in": 0.24,
-   "kind": "held-out hindcast"
-  },
-  {
-   "valid_date": "2026-11-17",
-   "init_date": "2026-11-14",
-   "lead_day": 3,
-   "pid": "601",
-   "name": "Lost-Wood Divide",
-   "obs_in": 0.4,
-   "ours": {
-    "p10": 0.0,
-    "p50": 0.24,
-    "p90": 0.63
-   },
-   "nbm_in": 0.35,
-   "gefs_in": 0.3,
-   "kind": "held-out hindcast"
   }
- ]
+ ],
+ "mountain": "sun_valley"
 }

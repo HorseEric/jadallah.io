@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-02T07:13Z",
+ "generated_utc": "2027-01-02T07:20Z",
  "init_utc": "2027-01-02T00:00Z",
  "version": "live-3 (first-chair windows; liquid_v1 + liquid_win_v1, snow chain 2026-12-31)",
  "sources": [
@@ -1228,7 +1228,7 @@
     "grid_y": 18,
     "cell_elev_ft": 8809,
     "cell_elev_note": "elevation of the NWS 2.5 km grid cell, not of the point",
-    "updated_utc": "2027-01-02T06:30Z",
+    "updated_utc": "2027-01-02T04:22Z",
     "ski_days": [
      {
       "lead_day": 1,
@@ -1282,8 +1282,8 @@
       "lead_day": 2,
       "ski_date": "2027-01-03",
       "night": {
-       "snow_in": 3.8,
-       "liquid_in": 0.29,
+       "snow_in": 2.9,
+       "liquid_in": 0.21,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1304,8 +1304,8 @@
        "gust_mph": 52.0
       },
       "day": {
-       "snow_in": 9.4,
-       "liquid_in": 0.77,
+       "snow_in": 6.1,
+       "liquid_in": 0.48,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1324,14 +1324,14 @@
        },
        "gust_mph": 52.0
       },
-      "total_snow_in": 13.2
+      "total_snow_in": 9.0
      },
      {
       "lead_day": 3,
       "ski_date": "2027-01-04",
       "night": {
-       "snow_in": 1.6,
-       "liquid_in": 0.12,
+       "snow_in": 0.0,
+       "liquid_in": 0.04,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1352,7 +1352,7 @@
        "gust_mph": 60.0
       },
       "day": {
-       "snow_in": 0.2,
+       "snow_in": 0.0,
        "liquid_in": 0.01,
        "hours": 7.5,
        "covered_h": 7.5,
@@ -1372,14 +1372,14 @@
        },
        "gust_mph": 36.0
       },
-      "total_snow_in": 1.8
+      "total_snow_in": 0.0
      },
      {
       "lead_day": 4,
       "ski_date": "2027-01-05",
       "night": {
        "snow_in": 0.8,
-       "liquid_in": 0.08,
+       "liquid_in": 0.1,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1400,8 +1400,8 @@
        "gust_mph": 44.0
       },
       "day": {
-       "snow_in": 0.5,
-       "liquid_in": 0.06,
+       "snow_in": 0.6,
+       "liquid_in": 0.1,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1420,14 +1420,14 @@
        },
        "gust_mph": 41.0
       },
-      "total_snow_in": 1.3
+      "total_snow_in": 1.4
      },
      {
       "lead_day": 5,
       "ski_date": "2027-01-06",
       "night": {
-       "snow_in": 0.0,
-       "liquid_in": 0.04,
+       "snow_in": 1.6,
+       "liquid_in": 0.23,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1438,18 +1438,18 @@
         "Wed 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 8000,
+        "mean": 8100,
         "max": 8300
        },
        "temp_f": {
-        "min": 34.0,
-        "max": 35.0
+        "min": 35.0,
+        "max": 36.0
        },
        "gust_mph": 66.0
       },
       "day": {
-       "snow_in": 0.6,
-       "liquid_in": 0.09,
+       "snow_in": 0.8,
+       "liquid_in": 0.14,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1459,23 +1459,23 @@
         "Wed 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 7900,
-        "max": 8100
+        "mean": 8200,
+        "max": 8300
        },
        "temp_f": {
         "min": 34.0,
-        "max": 35.0
+        "max": 36.0
        },
        "gust_mph": 62.0
       },
-      "total_snow_in": 0.6
+      "total_snow_in": 2.4
      },
      {
       "lead_day": 6,
       "ski_date": "2027-01-07",
       "night": {
-       "snow_in": 5.1,
-       "liquid_in": 0.64,
+       "snow_in": 4.0,
+       "liquid_in": 0.69,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1486,18 +1486,18 @@
         "Thu 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 7400,
-        "max": 8000
+        "mean": 7700,
+        "max": 8100
        },
        "temp_f": {
-        "min": 31.0,
-        "max": 34.0
+        "min": 32.0,
+        "max": 35.0
        },
        "gust_mph": 68.0
       },
       "day": {
-       "snow_in": 2.1,
-       "liquid_in": 0.24,
+       "snow_in": 1.9,
+       "liquid_in": 0.25,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1507,23 +1507,23 @@
         "Thu 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 6800,
-        "max": 6800
+        "mean": 7300,
+        "max": 7300
        },
        "temp_f": {
         "min": 31.0,
-        "max": 31.0
+        "max": 32.0
        },
        "gust_mph": 64.0
       },
-      "total_snow_in": 7.2
+      "total_snow_in": 5.9
      },
      {
       "lead_day": 7,
       "ski_date": "2027-01-08",
       "night": {
-       "snow_in": 0.0,
-       "liquid_in": 0.01,
+       "snow_in": 0.6,
+       "liquid_in": 0.11,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1534,18 +1534,18 @@
         "Fri 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 5600,
-        "max": 6500
+        "mean": 5700,
+        "max": 6900
        },
        "temp_f": {
         "min": 25.0,
         "max": 30.0
        },
-       "gust_mph": 43.0
+       "gust_mph": 52.0
       },
       "day": {
        "snow_in": 0.0,
-       "liquid_in": 0.01,
+       "liquid_in": 0.0,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1555,16 +1555,16 @@
         "Fri 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 6200,
-        "max": 7000
+        "mean": 6100,
+        "max": 6800
        },
        "temp_f": {
         "min": 28.0,
         "max": 36.0
        },
-       "gust_mph": 24.0
+       "gust_mph": 26.0
       },
-      "total_snow_in": 0.0
+      "total_snow_in": 0.6
      }
     ]
    },
@@ -1577,7 +1577,7 @@
     "grid_y": 18,
     "cell_elev_ft": 8809,
     "cell_elev_note": "elevation of the NWS 2.5 km grid cell, not of the point",
-    "updated_utc": "2027-01-02T06:30Z",
+    "updated_utc": "2027-01-02T04:22Z",
     "ski_days": [
      {
       "lead_day": 1,
@@ -1631,8 +1631,8 @@
       "lead_day": 2,
       "ski_date": "2027-01-03",
       "night": {
-       "snow_in": 3.8,
-       "liquid_in": 0.29,
+       "snow_in": 2.9,
+       "liquid_in": 0.21,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1653,8 +1653,8 @@
        "gust_mph": 52.0
       },
       "day": {
-       "snow_in": 9.4,
-       "liquid_in": 0.77,
+       "snow_in": 6.1,
+       "liquid_in": 0.48,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1673,14 +1673,14 @@
        },
        "gust_mph": 52.0
       },
-      "total_snow_in": 13.2
+      "total_snow_in": 9.0
      },
      {
       "lead_day": 3,
       "ski_date": "2027-01-04",
       "night": {
-       "snow_in": 1.6,
-       "liquid_in": 0.12,
+       "snow_in": 0.0,
+       "liquid_in": 0.04,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1701,7 +1701,7 @@
        "gust_mph": 60.0
       },
       "day": {
-       "snow_in": 0.2,
+       "snow_in": 0.0,
        "liquid_in": 0.01,
        "hours": 7.5,
        "covered_h": 7.5,
@@ -1721,14 +1721,14 @@
        },
        "gust_mph": 36.0
       },
-      "total_snow_in": 1.8
+      "total_snow_in": 0.0
      },
      {
       "lead_day": 4,
       "ski_date": "2027-01-05",
       "night": {
        "snow_in": 0.8,
-       "liquid_in": 0.08,
+       "liquid_in": 0.1,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1749,8 +1749,8 @@
        "gust_mph": 44.0
       },
       "day": {
-       "snow_in": 0.5,
-       "liquid_in": 0.06,
+       "snow_in": 0.6,
+       "liquid_in": 0.1,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1769,14 +1769,14 @@
        },
        "gust_mph": 41.0
       },
-      "total_snow_in": 1.3
+      "total_snow_in": 1.4
      },
      {
       "lead_day": 5,
       "ski_date": "2027-01-06",
       "night": {
-       "snow_in": 0.0,
-       "liquid_in": 0.04,
+       "snow_in": 1.6,
+       "liquid_in": 0.23,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1787,18 +1787,18 @@
         "Wed 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 8000,
+        "mean": 8100,
         "max": 8300
        },
        "temp_f": {
-        "min": 34.0,
-        "max": 35.0
+        "min": 35.0,
+        "max": 36.0
        },
        "gust_mph": 66.0
       },
       "day": {
-       "snow_in": 0.6,
-       "liquid_in": 0.09,
+       "snow_in": 0.8,
+       "liquid_in": 0.14,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1808,23 +1808,23 @@
         "Wed 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 7900,
-        "max": 8100
+        "mean": 8200,
+        "max": 8300
        },
        "temp_f": {
         "min": 34.0,
-        "max": 35.0
+        "max": 36.0
        },
        "gust_mph": 62.0
       },
-      "total_snow_in": 0.6
+      "total_snow_in": 2.4
      },
      {
       "lead_day": 6,
       "ski_date": "2027-01-07",
       "night": {
-       "snow_in": 5.1,
-       "liquid_in": 0.64,
+       "snow_in": 4.0,
+       "liquid_in": 0.69,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1835,18 +1835,18 @@
         "Thu 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 7400,
-        "max": 8000
+        "mean": 7700,
+        "max": 8100
        },
        "temp_f": {
-        "min": 31.0,
-        "max": 34.0
+        "min": 32.0,
+        "max": 35.0
        },
        "gust_mph": 68.0
       },
       "day": {
-       "snow_in": 2.1,
-       "liquid_in": 0.24,
+       "snow_in": 1.9,
+       "liquid_in": 0.25,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1856,23 +1856,23 @@
         "Thu 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 6800,
-        "max": 6800
+        "mean": 7300,
+        "max": 7300
        },
        "temp_f": {
         "min": 31.0,
-        "max": 31.0
+        "max": 32.0
        },
        "gust_mph": 64.0
       },
-      "total_snow_in": 7.2
+      "total_snow_in": 5.9
      },
      {
       "lead_day": 7,
       "ski_date": "2027-01-08",
       "night": {
-       "snow_in": 0.0,
-       "liquid_in": 0.01,
+       "snow_in": 0.6,
+       "liquid_in": 0.11,
        "hours": 16.5,
        "covered_h": 16.5,
        "complete": true,
@@ -1883,18 +1883,18 @@
         "Fri 12Z-18Z"
        ],
        "snow_level_ft": {
-        "mean": 5600,
-        "max": 6500
+        "mean": 5700,
+        "max": 6900
        },
        "temp_f": {
         "min": 25.0,
         "max": 30.0
        },
-       "gust_mph": 43.0
+       "gust_mph": 52.0
       },
       "day": {
        "snow_in": 0.0,
-       "liquid_in": 0.01,
+       "liquid_in": 0.0,
        "hours": 7.5,
        "covered_h": 7.5,
        "complete": true,
@@ -1904,16 +1904,16 @@
         "Fri 18Z-00Z"
        ],
        "snow_level_ft": {
-        "mean": 6200,
-        "max": 7000
+        "mean": 6100,
+        "max": 6800
        },
        "temp_f": {
         "min": 28.0,
         "max": 36.0
        },
-       "gust_mph": 24.0
+       "gust_mph": 26.0
       },
-      "total_snow_in": 0.0
+      "total_snow_in": 0.6
      }
     ]
    }
@@ -2001,7 +2001,7 @@
    }
   ],
   "errors": [],
-  "fetched_utc": "2027-01-02T07:13Z",
+  "fetched_utc": "2027-01-02T07:20Z",
   "link": "https://forecast.weather.gov/MapClick.php?lat=37.6410&lon=-119.0300"
  },
  "points": [
